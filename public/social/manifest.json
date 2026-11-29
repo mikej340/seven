@@ -1033,6 +1033,76 @@
       "imageSha256": "b20e23e96c8dd1456ed747fe69d15e462588e6160717677d9733b39a00496b67",
       "templateSha256": "7c79842a9448cd9d7beefc308a804e06faaa453096af4a9ceff0469d38a27ab1",
       "season": "autumn"
+    },
+    {
+      "date": "2026-11-30",
+      "letters": "dfnopru",
+      "centre": "o",
+      "width": 1200,
+      "height": 630,
+      "imageSha256": "d63361cf64056e6674443e6f4a46898f6b978079948d630cbc85f4fe66dbd3bb",
+      "templateSha256": "7c79842a9448cd9d7beefc308a804e06faaa453096af4a9ceff0469d38a27ab1",
+      "season": "autumn"
+    },
+    {
+      "date": "2026-12-01",
+      "letters": "bemnort",
+      "centre": "b",
+      "width": 1200,
+      "height": 630,
+      "imageSha256": "3a618e457d792dbc8b57c7efa60e632f1724347f9c9c55589874b471495d7753",
+      "templateSha256": "7c79842a9448cd9d7beefc308a804e06faaa453096af4a9ceff0469d38a27ab1",
+      "season": "autumn"
+    },
+    {
+      "date": "2026-12-02",
+      "letters": "abeflnu",
+      "centre": "f",
+      "width": 1200,
+      "height": 630,
+      "imageSha256": "253cd874eabf9e438702cb1beeb7e63fc403d93db1c595fedc042221a59f22e7",
+      "templateSha256": "7c79842a9448cd9d7beefc308a804e06faaa453096af4a9ceff0469d38a27ab1",
+      "season": "autumn"
+    },
+    {
+      "date": "2026-12-03",
+      "letters": "aehlopt",
+      "centre": "h",
+      "width": 1200,
+      "height": 630,
+      "imageSha256": "32a0756fd615f748cfff2edcfab7cae0c84819ff1b57375c385ce6515ae5c07d",
+      "templateSha256": "7c79842a9448cd9d7beefc308a804e06faaa453096af4a9ceff0469d38a27ab1",
+      "season": "autumn"
+    },
+    {
+      "date": "2026-12-04",
+      "letters": "ceiprtv",
+      "centre": "v",
+      "width": 1200,
+      "height": 630,
+      "imageSha256": "8c319cd759bca98dc646b0cd232aefb8645c11b365fe191d3f3e6b0844099c69",
+      "templateSha256": "7c79842a9448cd9d7beefc308a804e06faaa453096af4a9ceff0469d38a27ab1",
+      "season": "autumn"
+    },
+    {
+      "date": "2026-12-05",
+      "letters": "acdimno",
+      "centre": "d",
+      "width": 1200,
+      "height": 630,
+      "imageSha256": "2284bcaac011dd64648cb8c3c3cbd957f7338f71a44aa2232abef1faf04de8e6",
+      "templateSha256": "7c79842a9448cd9d7beefc308a804e06faaa453096af4a9ceff0469d38a27ab1",
+      "season": "autumn"
+    },
+    {
+      "date": "2026-12-06",
+      "letters": "acfilrt",
+      "centre": "f",
+      "width": 1200,
+      "height": 630,
+      "imageSha256": "3fa9fbd492a2aa0ed67a62990428cba919f6cfce36f878743f2baab57f4151cb",
+      "templateSha256": "7c79842a9448cd9d7beefc308a804e06faaa453096af4a9ceff0469d38a27ab1",
+      "season": "autumn"
     }
   ]
 }

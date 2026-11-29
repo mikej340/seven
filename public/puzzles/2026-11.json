@@ -1486,6 +1486,62 @@
         "chaplain"
       ],
       "maximumScore": 184
+    },
+    {
+      "id": "2026-11-30",
+      "date": "2026-11-30",
+      "letters": "dfnopru",
+      "centre": "o",
+      "answers": [
+        "dodo",
+        "doff",
+        "donor",
+        "door",
+        "dour",
+        "droop",
+        "drop",
+        "fond",
+        "food",
+        "ford",
+        "found",
+        "four",
+        "frond",
+        "froufrou",
+        "noon",
+        "noun",
+        "odour",
+        "pond",
+        "poof",
+        "poop",
+        "poor",
+        "porn",
+        "porno",
+        "pouf",
+        "pound",
+        "pour",
+        "prod",
+        "prof",
+        "profound",
+        "pronoun",
+        "proof",
+        "prop",
+        "propound",
+        "proud",
+        "rondo",
+        "rood",
+        "roof",
+        "round",
+        "roundup",
+        "runoff",
+        "udon",
+        "undo",
+        "updo",
+        "upon"
+      ],
+      "pangrams": [
+        "profound"
+      ],
+      "maximumScore": 133
     }
   ]
 }
