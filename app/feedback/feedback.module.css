@@ -181,6 +181,19 @@
   line-height: 1.45;
 }
 
+/* A firmer version of .notice, so the word-list policy isn't skimmed past. */
+.wordListNote {
+  margin: 0;
+  padding: 11px 13px;
+  border-left: 4px solid var(--terracotta);
+  font-size: 0.84rem;
+}
+
+.wordListNote strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
 .formError {
   padding: 10px 12px;
   border: 1px solid rgba(140, 48, 69, 0.35);

@@ -18,6 +18,19 @@ export type FeedbackErrors = Partial<
 
 export const NO_PUZZLE = "not-specific";
 
+// Shown above the word field to everyone suggesting a word. It states the
+// policy without relying on any list of American words, so it never implies
+// that the game recognises every one.
+export const BRITISH_WORD_LIST_NOTE = {
+  lead: "Seven uses a British-English word list.",
+  detail: "American spellings such as COLOR or CENTER, and words mainly used in the US, aren’t included.",
+} as const;
+
+// The help line under the word field: the puzzle rules a suggestion must meet.
+// Players never type hyphens, so it names words usually written with one.
+export const WORD_SUGGESTION_HELP =
+  "Use 4–18 puzzle letters and include the centre letter. Proper nouns and words usually written with a hyphen aren’t accepted.";
+
 export const normalizeSuggestedWord = (word: string) => word.trim().toUpperCase();
 
 export function parseFeedbackPrefill(
