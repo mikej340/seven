@@ -159,9 +159,8 @@ export default function PrivacyPage() {
           <p>
             You can ask what information I hold about you, or ask for it to be
             corrected or deleted, through the <a href={feedbackHref}>Feedback</a>{" "}
-            page. Analytics records contain nothing that identifies you, so they
-            usually can&apos;t be matched to you. If you&apos;re unhappy with how
-            your information is handled, you can{" "}
+            page. If you&apos;re unhappy with how your information is handled, you
+            can{" "}
             <a href="https://ico.org.uk/make-a-complaint/">complain to the Information Commissioner&apos;s Office</a>.
           </p>
           <p className={styles.note}>Last updated 30 November 2026.</p>
