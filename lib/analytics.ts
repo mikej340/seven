@@ -55,6 +55,8 @@ export type CollectorContext = {
   screen?: string;
   viewport?: string;
   touch?: boolean;
+  /** "browser" in a tab, or the display mode when opened from the Home Screen. */
+  display?: string;
 };
 
 const hex = (bytes: Uint8Array) => [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
@@ -99,6 +101,18 @@ export const createCollectorSender = (
   }
 };
 
+// Installed web apps match one of these media queries. iOS Home Screen apps also
+// set navigator.standalone, which older iOS versions report without the query.
+const INSTALLED_DISPLAY_MODES = ["fullscreen", "standalone", "minimal-ui"] as const;
+
+/** How the page is shown: an installed display mode, or "browser" in an ordinary tab. */
+export const displayMode = (matches: (query: string) => boolean, iosStandalone = false): string => {
+  for (const mode of INSTALLED_DISPLAY_MODES) {
+    if (matches(`(display-mode: ${mode})`)) return mode;
+  }
+  return iosStandalone ? "standalone" : "browser";
+};
+
 const COLLECTOR_URL = process.env.NEXT_PUBLIC_COLLECTOR_URL ?? "";
 
 const browserContext = (): CollectorContext => ({
@@ -107,6 +121,10 @@ const browserContext = (): CollectorContext => ({
   viewport: `${window.innerWidth}x${window.innerHeight}`,
   // iPadOS reports itself as a Mac; touch support tells the collector it is a tablet.
   touch: navigator.maxTouchPoints > 0,
+  display: displayMode(
+    (query) => window.matchMedia?.(query).matches ?? false,
+    (navigator as Navigator & { standalone?: boolean }).standalone === true,
+  ),
 });
 
 const browserCollector: CollectorSender | undefined =
