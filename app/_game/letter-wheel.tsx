@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { keepFocusOnClick } from "@/lib/keyboard";
 
 const outerSlots = [
   { position: "top", tone: "petal-1", rotation: "4deg" },
@@ -29,6 +30,7 @@ export function LetterWheel({ outerLetters, centreLetter, onAddLetter }: LetterW
               style={{ "--leaf-rotation": rotation } as CSSProperties}
               type="button"
               aria-label={`Add ${letter}`}
+              onMouseDown={keepFocusOnClick}
               onClick={() => onAddLetter(letter ?? "")}
               key={position}
             >
@@ -45,6 +47,7 @@ export function LetterWheel({ outerLetters, centreLetter, onAddLetter }: LetterW
           style={{ "--leaf-rotation": "0deg" } as CSSProperties}
           type="button"
           aria-label={`Add ${centreLetter}, required letter`}
+          onMouseDown={keepFocusOnClick}
           onClick={() => onAddLetter(centreLetter)}
         >
           <span className="leaf-surface seed" aria-hidden="true" />

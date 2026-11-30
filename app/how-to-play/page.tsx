@@ -107,6 +107,11 @@ export default function HowToPlayPage() {
             screen and keep your progress safer.
           </p>
           <p>
+            On a computer, you can type the letters too: press <strong>Enter</strong>{" "}
+            to submit a word, <strong>Backspace</strong> to delete a letter and the{" "}
+            <strong>Space bar</strong> to shuffle.
+          </p>
+          <p>
             Visit <a href={`${PUZZLE_BASE_PATH}/puzzles/`}>All puzzles</a>{" "}to
             continue a previous day.
           </p>

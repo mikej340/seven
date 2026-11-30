@@ -136,6 +136,7 @@ test("exports a static how-to-play guide with repository-safe links and metadata
   assert.match(howToPlayHtml, /A four-letter word earns one point/);
   assert.match(howToPlayHtml, /Find every word/);
   assert.match(howToPlayHtml, /and at\s+least one pangram to hunt for/);
+  assert.match(howToPlayHtml, /On a computer, you can type the letters too: press <strong>Enter<\/strong>/);
   assert.match(howToPlayHtml, /href="\/seven\/"/);
   assert.match(howToPlayHtml, /href="\/seven\/puzzles\/"/);
   assert.match(howToPlayHtml, /href="\/seven\/feedback\/"/);
