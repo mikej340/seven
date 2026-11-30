@@ -5,6 +5,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "re
 import {
   BRITISH_WORD_LIST_NOTE,
   NO_PUZZLE,
+  WORD_SUGGESTION_HELP,
   normalizeSuggestedWord,
   parseFeedbackPrefill,
   reviewedWordMessage,
@@ -280,9 +281,7 @@ export default function FeedbackPage() {
                   onChange={(event) => updateField("suggestedWord", event.target.value.toUpperCase())}
                   ref={wordRef}
                 />
-                <span className={styles.help} id="word-help">
-                  Use 4–18 puzzle letters and include the centre letter.
-                </span>
+                <span className={styles.help} id="word-help">{WORD_SUGGESTION_HELP}</span>
                 {showReviewedNotice ? (
                   <span className={styles.notice} id="word-notice" role="status">{reviewedNotice}</span>
                 ) : null}

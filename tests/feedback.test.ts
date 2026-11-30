@@ -11,6 +11,7 @@ import {
   reviewedWordMessage,
   validateFeedback,
   validateSuggestedWord,
+  WORD_SUGGESTION_HELP,
   type FeedbackDraft,
 } from "../lib/feedback.ts";
 import type { PuzzleManifestEntry } from "../lib/puzzles.ts";
@@ -148,4 +149,14 @@ test("word suggestions state the British word-list policy above the word field",
     '"word-list-note word-help word-notice"',
     '"word-list-note word-help"',
   ]) assert.ok(page.includes(describedBy), describedBy);
+});
+
+test("the word field's help line gives the puzzle rules a suggestion must meet", async () => {
+  assert.match(WORD_SUGGESTION_HELP, /^Use 4–18 puzzle letters and include the centre letter\. /);
+  assert.match(WORD_SUGGESTION_HELP, /Proper nouns/);
+  // Nobody types a hyphen, so the rule names words usually written with one.
+  assert.match(WORD_SUGGESTION_HELP, /words usually written with a hyphen aren’t accepted\.$/);
+
+  const page = await readFile(new URL("../app/feedback/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /<span className=\{styles\.help\} id="word-help">\{WORD_SUGGESTION_HELP\}<\/span>/);
 });
