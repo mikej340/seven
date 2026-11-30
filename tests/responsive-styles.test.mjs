@@ -198,3 +198,18 @@ test("exceptionally short portrait screens can still scroll", () => {
     /@media \(max-height: 520px\) and \(orientation: portrait\)[\s\S]*?\.page-shell\s*\{[\s\S]*?overflow-y:\s*auto;/,
   );
 });
+
+test("the game can be played from a physical keyboard", async () => {
+  const wheelSource = await readFile(new URL("../app/_game/letter-wheel.tsx", import.meta.url), "utf8");
+  assert.match(gameViewSource, /window\.addEventListener\("keydown", handleKeyDown\)/);
+  assert.match(gameViewSource, /window\.removeEventListener\("keydown", handleKeyDown\)/);
+  // Keys do nothing behind a popup or after the puzzle is complete.
+  assert.match(gameViewSource, /if \(modalOpen \|\| stats\.gameComplete\) return;/);
+  assert.match(gameViewSource, /keyboardAction\(readKeyPress\(event\), letters\)/);
+  for (const action of ["addLetter(action.letter)", "deleteLetter()", "submitWord()", "shuffleLetters()"]) {
+    assert.ok(gameViewSource.includes(action), action);
+  }
+  // Mouse clicks on game buttons don't take focus, so Enter keeps submitting.
+  assert.equal(gameViewSource.match(/onMouseDown=\{keepFocusOnClick\}/g)?.length, 3);
+  assert.equal(wheelSource.match(/onMouseDown=\{keepFocusOnClick\}/g)?.length, 2);
+});

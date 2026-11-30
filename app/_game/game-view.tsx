@@ -1,5 +1,6 @@
-import { useCallback, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { GameStats } from "@/lib/game-rules";
+import { keepFocusOnClick, keyboardAction, readKeyPress } from "@/lib/keyboard";
 import { PUZZLE_BASE_PATH } from "@/lib/puzzles";
 import NavigationMenu from "../navigation-menu";
 import { FoundWordsDialog } from "./found-words-dialog";
@@ -64,6 +65,27 @@ function ReadyGame({ controller, game, stats, answersView }: ReadyGameProps) {
   } = controller;
   const modalOpen = foundWordsOpen || reviewedWordNotice !== null;
   const onShare = () => void shareScore();
+
+  // Type on a physical keyboard: puzzle letters, Backspace, Enter and Space to shuffle.
+  // Re-registered each render so the handler always sees the current word.
+  useEffect(() => {
+    if (modalOpen || stats.gameComplete) return;
+    const letters = new Set([...outerLetters, rules.centreLetter]);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.isComposing) return;
+      const action = keyboardAction(readKeyPress(event), letters);
+      if (action === null) return;
+      event.preventDefault();
+      switch (action.type) {
+        case "letter": addLetter(action.letter); break;
+        case "delete": deleteLetter(); break;
+        case "submit": submitWord(); break;
+        case "shuffle": shuffleLetters(); break;
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  });
 
   return (
     <main className={`page-shell${modalOpen ? " has-modal" : ""}`}>
@@ -131,11 +153,11 @@ function ReadyGame({ controller, game, stats, answersView }: ReadyGameProps) {
             />
             <LetterWheel outerLetters={outerLetters} centreLetter={rules.centreLetter} onAddLetter={addLetter} />
             <div className="game-controls" aria-label="Word controls">
-              <button type="button" onClick={deleteLetter} disabled={!currentWord}>
+              <button type="button" onMouseDown={keepFocusOnClick} onClick={deleteLetter} disabled={!currentWord}>
                 Delete
               </button>
-              <button type="button" onClick={shuffleLetters}>Shuffle</button>
-              <button className="submit-button" type="button" onClick={submitWord}>
+              <button type="button" onMouseDown={keepFocusOnClick} onClick={shuffleLetters}>Shuffle</button>
+              <button className="submit-button" type="button" onMouseDown={keepFocusOnClick} onClick={submitWord}>
                 Enter
               </button>
             </div>
