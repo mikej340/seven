@@ -57,7 +57,7 @@ export function ReviewedWordDialog({ word, outcome, onClose }: ReviewedWordDialo
             <span className="reviewed-word-icon" aria-hidden="true">✓</span>
             <h2 id="reviewed-word-title">Good find!</h2>
             <p id="reviewed-word-message">
-              We added <strong>{word}</strong> to the word list after this puzzle was set,
+              I added <strong>{word}</strong> to the word list after this puzzle was set,
               so it doesn’t score here. It will count in later puzzles.
             </p>
           </>

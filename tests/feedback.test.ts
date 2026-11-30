@@ -85,7 +85,7 @@ test("enforces the selected puzzle rules", () => {
 
 test("requires only the fields relevant to the selected feedback type", () => {
   assert.deepEqual(validateFeedback(draft({ message: "" }), entries), {
-    message: "Tell us what you think.",
+    message: "Tell me what you think.",
   });
   assert.deepEqual(
     validateFeedback(draft({ kind: "word", puzzleDate: "2026-08-08", message: "", suggestedWord: "moth" }), entries),
@@ -111,8 +111,8 @@ test("explains words that have already been reviewed instead of sending them", (
 
   assert.match(reviewedWordMessage(" mothboat ", reviewed) ?? "", /^MOTHBOAT is already in the word list/);
   assert.match(reviewedWordMessage("armor", reviewed) ?? "", /^Seven uses British English/);
-  assert.match(reviewedWordMessage("mort", reviewed) ?? "", /^Seven doesn’t include proper nouns.*MORT has been reviewed/);
-  assert.equal(reviewedWordMessage("mamma", reviewed), "We’ve already reviewed MAMMA and decided not to include it.");
+  assert.match(reviewedWordMessage("mort", reviewed) ?? "", /^Seven doesn’t include proper nouns.*I’ve reviewed MORT and it isn’t accepted/);
+  assert.equal(reviewedWordMessage("mamma", reviewed), "I’ve already reviewed MAMMA and decided not to include it.");
   assert.equal(reviewedWordMessage("moth", reviewed), null);
 
   assert.match(validateSuggestedWord("mamma", entries[0], reviewed) ?? "", /already reviewed MAMMA/);

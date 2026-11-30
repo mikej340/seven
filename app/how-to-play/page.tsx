@@ -4,9 +4,9 @@ import { PUZZLE_BASE_PATH } from "@/lib/puzzles";
 import NavigationMenu from "../navigation-menu";
 import styles from "./how-to-play.module.css";
 
-const title = "How to Play Seven – Rules, Scoring & Pangrams";
+const title = "How to play Seven – rules, scoring and ranks";
 const description =
-  "Learn how to play Seven, a free British-English alternative to the Spelling Bee. Discover the rules, scoring, pangrams and ranks, then try today’s puzzle.";
+  "The rules, scoring and ranks for Seven, a free daily word puzzle like Spelling Bee with a British-English word list.";
 const url = siteAssetUrl("how-to-play/");
 // The address players type to reach Seven, e.g. playseven.uk. Installing from
 // it, rather than another copy of the site, keeps progress in one place.
@@ -43,11 +43,11 @@ export default function HowToPlayPage() {
         </header>
 
         <section className={styles.intro} aria-labelledby="welcome-title">
-          <h2 id="welcome-title">A new word puzzle every day</h2>
+          <h2 id="welcome-title">A new puzzle every day</h2>
           <p>
-            Seven is a free daily British-English word game. Make as many words
-            as you can from the seven letters, collect points and climb the ranks
-            at your own pace.
+            I built Seven for a friend who wanted a British-English version of
+            Spelling Bee. Make as many words as you can from the seven letters
+            and see how high a rank you can reach.
           </p>
           <a className={styles.primaryLink} href={`${PUZZLE_BASE_PATH}/`}>
             Play today&apos;s puzzle
@@ -55,32 +55,33 @@ export default function HowToPlayPage() {
         </section>
 
         <section className={styles.section} aria-labelledby="alternative-title">
-          <h2 id="alternative-title">A free Spelling Bee alternative</h2>
+          <h2 id="alternative-title">If you play Spelling Bee</h2>
           <p>
-            If you enjoy the New York Times Spelling Bee, Seven will feel
-            familiar: seven letters, a centre letter every word must use, and at
-            least one pangram to hunt for. Seven uses a British-English word list, so
-            British spellings count. Every puzzle is free, including all past
-            puzzles, and there&apos;s no account to create.
+            Seven will feel familiar: seven letters, a centre letter every word
+            must use, and at least one pangram to hunt for. The difference is the
+            word list, which is British, so colour and centre count but color and
+            center don&apos;t. Every puzzle is free, including all the old ones,
+            and there&apos;s nothing to sign up for.
           </p>
           <p className={styles.note}>Seven is not affiliated with The New York Times.</p>
         </section>
 
         <section className={styles.section} aria-labelledby="words-title">
-          <h2 id="words-title">Make words</h2>
+          <h2 id="words-title">The rules</h2>
           <ul>
             <li>Use only the seven letters shown. You can reuse a letter.</li>
             <li>Every word must have at least four letters and include the centre letter.</li>
             <li>Hyphenated words and proper nouns are not accepted.</li>
           </ul>
           <p>
-            Seven uses a British-English word list. If you think a valid word is
-            missing, <a href={`${PUZZLE_BASE_PATH}/feedback/`}>suggest it through Feedback</a>.
+            I look after the word list myself, so you&apos;ll probably disagree
+            with me now and then. If you think a word&apos;s missing,{" "}
+            <a href={`${PUZZLE_BASE_PATH}/feedback/`}>suggest it through Feedback</a>.
           </p>
         </section>
 
         <section className={styles.section} aria-labelledby="points-title">
-          <h2 id="points-title">Score points</h2>
+          <h2 id="points-title">Scoring</h2>
           <p>
             A four-letter word earns one point. Words of five letters or more
             earn one point per letter. A <strong>pangram</strong> uses all seven
@@ -89,19 +90,18 @@ export default function HowToPlayPage() {
         </section>
 
         <section className={styles.section} aria-labelledby="ranks-title">
-          <h2 id="ranks-title">Climb the ranks</h2>
+          <h2 id="ranks-title">Ranks</h2>
           <p>
-            Your rank rises as you earn a larger share of the puzzle&apos;s total
-            points. Reach Genius at 70% of the available score. Find every word
-            to become Queen Bee.
+            Your rank goes up as you collect more of the puzzle&apos;s points.
+            Genius is 70% of the total. Find every word to become Queen Bee.
           </p>
         </section>
 
         <section className={styles.section} aria-labelledby="play-title">
-          <h2 id="play-title">Play your way</h2>
+          <h2 id="play-title">Handy to know</h2>
           <p>
-            Shuffle the outer letters for a fresh look, review the words you&apos;ve
-            found and share your score. Your progress is saved in this browser,
+            Shuffle the letters if you&apos;re stuck, check which words you&apos;ve
+            found, and share your score when you&apos;re done. Your progress is saved in this browser,
             so you can return later.{" "}
             <a href="#home-screen">Add Seven to your Home Screen</a> to play full
             screen and keep your progress safer.

@@ -6,11 +6,11 @@ import "./globals.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const analyticsDomain = process.env.NEXT_PUBLIC_UMAMI_DOMAIN ?? "mikej340.github.io";
-const pageTitle = "Seven – A Free Spelling Bee Alternative (British-English)";
+const pageTitle = "Seven – a free, British-English take on Spelling Bee";
 const pageDescription =
-  "Love the NYT Spelling Bee? Try Seven, a free daily British-English word game. Find words, discover pangrams and climb the ranks at your own pace.";
+  "A free daily word puzzle in the style of the NYT Spelling Bee, with a British-English word list. No ads, no sign-up, and every past puzzle to play.";
 const socialDescription =
-  "Play Seven, a free daily British-English word game. Find words, discover pangrams and climb the ranks at your own pace.";
+  "A free daily word puzzle like Spelling Bee, but with British spellings. No ads, no sign-up.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(CANONICAL_SITE_URL),
@@ -91,7 +91,7 @@ export default function RootLayout({
         >
           <span className="portrait-only-icon" aria-hidden="true">↻</span>
           <strong>Please rotate your device</strong>
-          <span>Seven is currently designed for portrait mode.</span>
+          <span>Seven only works upright for now.</span>
         </section>
       </body>
     </html>

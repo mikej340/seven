@@ -59,13 +59,13 @@ export function parseFeedbackPrefill(
 export function explainReviewedWord(word: string, outcome: ReviewedWordOutcome): string {
   switch (outcome) {
     case "accepted":
-      return `${word} is already in the word list. It was added after some puzzles were set, so it doesn’t score in those.`;
+      return `${word} is already in the word list. I added it after some puzzles were set, so it doesn’t score in those.`;
     case "american-english":
-      return `Seven uses British English, so we don’t include American spellings or words mainly used in the US. ${word} has been reviewed and isn’t accepted.`;
+      return `Seven uses British English, so I don’t include American spellings or words mainly used in the US. I’ve reviewed ${word} and it isn’t accepted.`;
     case "proper-noun":
-      return `Seven doesn’t include proper nouns, such as names of people, places or brands. ${word} has been reviewed and isn’t accepted.`;
+      return `Seven doesn’t include proper nouns, such as names of people, places or brands. I’ve reviewed ${word} and it isn’t accepted.`;
     case "rejected":
-      return `We’ve already reviewed ${word} and decided not to include it.`;
+      return `I’ve already reviewed ${word} and decided not to include it.`;
   }
 }
 
@@ -111,7 +111,7 @@ export function validateFeedback(
   }
 
   if (draft.kind === "general") {
-    if (!draft.message.trim()) errors.message = "Tell us what you think.";
+    if (!draft.message.trim()) errors.message = "Tell me what you think.";
   } else {
     const puzzle = entries.find((entry) => entry.date === draft.puzzleDate);
     if (!puzzle) errors.puzzleDate = "Choose the puzzle this word is for.";

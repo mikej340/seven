@@ -102,7 +102,7 @@ export function resolvePuzzleSelection(
     return {
       date: fallback.date,
       isToday: fallback.date === today,
-      notice: "That puzzle is not available. Showing the latest puzzle instead.",
+      notice: "That puzzle isn’t available, so here’s the latest one.",
     };
   }
 
@@ -120,7 +120,7 @@ export function resolvePuzzleSelection(
   return {
     date: fallback.date,
     isToday: false,
-    notice: "A new daily puzzle has not been published yet. Showing the latest puzzle.",
+    notice: "Today’s puzzle isn’t out yet, so here’s the latest one.",
   };
 }
 

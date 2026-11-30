@@ -19,7 +19,7 @@ const structuredData = {
       name: "Seven",
       url: CANONICAL_SITE_URL,
       description:
-        "A free daily British-English word puzzle and Spelling Bee alternative. Make words from seven letters, always using the centre letter, and find the pangram.",
+        "A free daily British-English word puzzle in the style of Spelling Bee. Make words from seven letters, always using the centre letter, and find the pangram.",
       applicationCategory: "GameApplication",
       genre: "Word puzzle",
       operatingSystem: "Any",

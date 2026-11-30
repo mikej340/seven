@@ -4,7 +4,7 @@ import { canonicalUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Feedback – Seven",
-  description: "Send feedback, report a missing word or suggest an improvement to Seven, the daily British-English word puzzle.",
+  description: "Suggest a missing word, report a problem or tell me what you think of Seven, the daily British-English word puzzle.",
   alternates: { canonical: canonicalUrl("feedback/") },
 };
 

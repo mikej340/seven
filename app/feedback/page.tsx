@@ -177,7 +177,7 @@ export default function FeedbackPage() {
           <NavigationMenu current="feedback" />
           <p>Seven</p>
           <h1>Feedback</h1>
-          <span>Help make the game and its word lists better.</span>
+          <span>Missing word, bug, or something you&apos;d change? Let me know.</span>
         </header>
 
         {loading ? (
@@ -190,8 +190,8 @@ export default function FeedbackPage() {
         ) : formState.succeeded ? (
           <section className={styles.success} aria-live="polite">
             <span aria-hidden="true">✓</span>
-            <h2 ref={successRef} tabIndex={-1}>Thank you</h2>
-            <p>Your feedback has been sent. Suggested words are reviewed, but may not be added.</p>
+            <h2 ref={successRef} tabIndex={-1}>Thanks!</h2>
+            <p>Got it. I look at every suggested word, though not every one makes it in.</p>
             <div className={styles.successActions}>
               <a href={backHref}>Back to puzzle</a>
               <button type="button" onClick={sendAnother}>Send more feedback</button>
@@ -303,7 +303,7 @@ export default function FeedbackPage() {
                 rows={draft.kind === "general" ? 6 : 4}
                 placeholder={draft.kind === "word"
                   ? "Add a definition, source or spelling note"
-                  : "Tell us what is working or what could be better"}
+                  : "What’s working, what isn’t, what you’d change…"}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : undefined}
                 onChange={(event) => updateField("message", event.target.value)}
@@ -340,7 +340,7 @@ export default function FeedbackPage() {
                   onChange={(event) => updateField("email", event.target.value)}
                   ref={emailRef}
                 />
-                <span className={styles.help} id="email-help">Only add this if you are happy for us to reply.</span>
+                <span className={styles.help} id="email-help">Only if you&apos;d like a reply.</span>
                 {errors.email ? <span className={styles.error} id="email-error">{errors.email}</span> : null}
                 <ValidationError field="email" errors={formState.errors} className={styles.error} />
               </div>
@@ -359,8 +359,8 @@ export default function FeedbackPage() {
 
             <footer className={styles.footer}>
               <p>
-                Name and email are optional. Submissions are processed by Formspree; please do not include
-                sensitive information. See <a href={`${PUZZLE_BASE_PATH}/privacy/`}>Privacy</a>.
+                Name and email are optional. Messages go through Formspree, so please don&apos;t include
+                anything sensitive. See <a href={`${PUZZLE_BASE_PATH}/privacy/`}>Privacy</a>.
               </p>
               <div>
                 <a href={backHref}>Back to puzzle</a>

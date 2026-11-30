@@ -30,13 +30,13 @@ const clientJavaScript = await readJavaScript(
   new URL("../out/_next/static/", import.meta.url),
 );
 
-const pageTitle = "Seven – A Free Spelling Bee Alternative (British-English)";
+const pageTitle = "Seven – a free, British-English take on Spelling Bee";
 // Escaped for use inside the RegExp assertions below.
 const pageTitlePattern = pageTitle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const pageDescription =
-  "Love the NYT Spelling Bee? Try Seven, a free daily British-English word game. Find words, discover pangrams and climb the ranks at your own pace.";
+  "A free daily word puzzle in the style of the NYT Spelling Bee, with a British-English word list. No ads, no sign-up, and every past puzzle to play.";
 const socialDescription =
-  "Play Seven, a free daily British-English word game. Find words, discover pangrams and climb the ranks at your own pace.";
+  "A free daily word puzzle like Spelling Bee, but with British spellings. No ads, no sign-up.";
 
 test("exports the game landing page", () => {
   assert.match(html, new RegExp(`<title>${pageTitlePattern}<\\/title>`));
@@ -104,7 +104,7 @@ test("uses repository-relative GitHub Pages asset paths", () => {
 });
 
 test("exports the archive route and daily puzzle data", async () => {
-  assert.match(archiveHtml, /<title>All Puzzles – Seven Daily Word Puzzle Archive<\/title>/);
+  assert.match(archiveHtml, /<title>All puzzles – Seven<\/title>/);
   assert.match(feedbackHtml, /<title>Feedback – Seven<\/title>/);
   const manifest = JSON.parse(
     await readFile(new URL("../out/puzzles/manifest.json", import.meta.url), "utf8"),
@@ -142,7 +142,7 @@ test("exports a static how-to-play guide with repository-safe links and metadata
   assert.match(howToPlayHtml, /href="\/seven\/feedback\/"/);
   assert.match(howToPlayHtml, /<link rel="canonical" href="https:\/\/playseven\.uk\/how-to-play\/"/);
   assert.ok(howToPlayHtml.includes(`<meta property="og:url" content="${guideUrl}"`));
-  assert.ok(howToPlayHtml.includes(`<meta name="twitter:description" content="Learn how to play Seven`));
+  assert.ok(howToPlayHtml.includes(`<meta name="twitter:description" content="The rules, scoring and ranks for Seven`));
   assert.match(html, /href="\/seven\/how-to-play\/"/);
 });
 
@@ -192,7 +192,7 @@ test("describes the game with structured data and a Spelling Bee alternative sec
   assert.equal(game.url, "https://playseven.uk/");
   assert.equal(game.inLanguage, "en-GB");
   assert.equal(game.isAccessibleForFree, true);
-  assert.match(howToPlayHtml, /A free Spelling Bee alternative/);
+  assert.match(howToPlayHtml, /If you play Spelling Bee/);
   assert.match(howToPlayHtml, /not affiliated with The New York Times/);
 });
 

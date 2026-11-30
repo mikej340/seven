@@ -87,7 +87,7 @@ export default function PuzzlesPage() {
           <NavigationMenu current="puzzles" />
           <p>Seven</p>
           <h1>All puzzles</h1>
-          <span>Return to any released puzzle and continue where you left off.</span>
+          <span>Every puzzle so far. Pick up where you left off, or try one you missed.</span>
         </header>
 
         {scheduleNotice ? <p className={styles.notice}>{scheduleNotice}</p> : null}

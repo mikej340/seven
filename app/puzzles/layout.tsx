@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import { canonicalUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "All Puzzles – Seven Daily Word Puzzle Archive",
-  description: "Play any past Seven puzzle. Every daily British-English word puzzle, from the first to today’s.",
+  title: "All puzzles – Seven",
+  description: "Every Seven puzzle so far, free to play. Pick up where you left off, or try one you missed.",
   alternates: { canonical: canonicalUrl("puzzles/") },
 };
 

@@ -71,11 +71,11 @@ test("selects today and released historical puzzles", () => {
 test("rejects unavailable dates and handles schedule expiry", () => {
   assert.match(
     resolvePuzzleSelection(manifest, "2026-08-10", "2026-08-09").notice ?? "",
-    /not available/,
+    /isn’t available, so here’s the latest one/,
   );
   const expired = resolvePuzzleSelection(manifest, null, "2026-08-10");
   assert.equal(expired.date, "2026-08-09");
-  assert.match(expired.notice ?? "", /not been published/);
+  assert.match(expired.notice ?? "", /Today’s puzzle isn’t out yet/);
 });
 
 test("derives rank from saved score and completion", () => {
