@@ -201,3 +201,8 @@ test("answers pages use root-domain links", async () => {
   assert.match(page, /role="dialog"/);
   assert.doesNotMatch(page, /href="\/seven\//);
 });
+
+test("the Home Screen steps name the playseven.uk address", () => {
+  assert.match(howToPlayHtml, /Go to <strong>playseven\.uk<\/strong> in Safari\./);
+  assert.match(howToPlayHtml, /Go to <strong>playseven\.uk<\/strong> in Chrome\./);
+});

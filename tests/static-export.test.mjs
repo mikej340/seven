@@ -216,3 +216,22 @@ test("exports an answers page per puzzle: words in the HTML once the day is over
     }
   }
 });
+
+test("the how-to-play guide explains adding Seven to the Home Screen", () => {
+  assert.match(howToPlayHtml, /<section[^>]*id="home-screen"[^>]*aria-labelledby="home-screen-title"/);
+  assert.match(howToPlayHtml, /<h2 id="home-screen-title">Add Seven to your Home Screen<\/h2>/);
+  // iPhone and iPad: the Share route, including where iOS 26 moved Share.
+  assert.match(howToPlayHtml, /<h3>iPhone and iPad<\/h3>/);
+  assert.match(howToPlayHtml, /On iOS 26, tap <strong>⋯<\/strong>/);
+  assert.match(howToPlayHtml, /<strong>Add to Home Screen<\/strong>/);
+  assert.match(howToPlayHtml, /<strong>Open as Web App<\/strong>/);
+  // Progress does not move from Safari to the Home Screen version.
+  assert.match(howToPlayHtml, /started in Safari won.{1,8}t appear there/);
+  assert.match(howToPlayHtml, /<h3>Android<\/h3>/);
+  assert.match(howToPlayHtml, /<strong>Install app<\/strong>/);
+  assert.match(howToPlayHtml, /Your progress comes with you\./);
+  // Steps name the canonical address, even on the github.io copy, so progress stays in one place.
+  assert.match(howToPlayHtml, /Go to <strong>playseven\.uk<\/strong> in Safari\./);
+  assert.match(howToPlayHtml, /Go to <strong>playseven\.uk<\/strong> in Chrome\./);
+  assert.match(howToPlayHtml, /go\s+to (<!-- -->)?playseven\.uk(<!-- -->)? in Safari or Chrome first/);
+});
