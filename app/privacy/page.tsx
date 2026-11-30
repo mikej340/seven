@@ -60,11 +60,9 @@ export default function PrivacyPage() {
           <h2 id="progress-title">Your progress</h2>
           <p>
             The words you find and your scores are saved in this browser&apos;s
-            storage on your device, with a note of which score summaries have
-            already been counted. They aren&apos;t sent anywhere, and nobody else
-            can see them. Clearing this site&apos;s data in your browser deletes
-            them. On an iPhone or iPad, the Home Screen version keeps its own
-            separate copy.
+            storage on your device. They aren&apos;t sent anywhere, and nobody
+            else can see them. Clearing this site&apos;s data in your browser
+            deletes them.
           </p>
         </section>
 
@@ -91,11 +89,10 @@ export default function PrivacyPage() {
           </ul>
           <p>
             No cookies are set and your IP address isn&apos;t stored. To tell
-            visitors apart without cookies, Seven mixes your IP address and
-            browser details with a random value and keeps only the scrambled
-            result, which can&apos;t be turned back into your IP address. The
-            random value changes every month and the old one is deleted, so
-            visits can&apos;t be linked from one month to the next.
+            visitors apart, Seven keeps a scrambled code made from your IP
+            address, browser details and a random value that&apos;s replaced
+            every month. The code can&apos;t be turned back into your IP address,
+            and visits can&apos;t be linked from one month to the next.
           </p>
           <p>
             These records are kept to compare puzzles over time. Seven&apos;s own
@@ -145,8 +142,7 @@ export default function PrivacyPage() {
           </ul>
           <p>
             Some of these companies are based in the United States, so your
-            information may be processed there. Each link above goes to that
-            company&apos;s privacy policy.
+            information may be processed there.
           </p>
         </section>
 
