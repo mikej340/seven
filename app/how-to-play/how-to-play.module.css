@@ -53,9 +53,27 @@
   font-size: 0.8rem;
 }
 
-.section ul {
+.section ul,
+.section ol {
   margin: 0 0 14px;
   padding-left: 1.3em;
+}
+
+/* Numbered steps; the global reset removes list markers. */
+.section ol {
+  list-style: decimal;
+}
+
+.section ol li::marker {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.section h3 {
+  margin: 18px 0 8px;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 750;
 }
 
 .section li + li {

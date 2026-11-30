@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { canonicalUrl, siteAssetUrl } from "@/lib/site";
+import { CANONICAL_SITE_URL, canonicalUrl, siteAssetUrl } from "@/lib/site";
 import { PUZZLE_BASE_PATH } from "@/lib/puzzles";
 import NavigationMenu from "../navigation-menu";
 import styles from "./how-to-play.module.css";
@@ -8,6 +8,9 @@ const title = "How to Play Seven – Rules, Scoring & Pangrams";
 const description =
   "Learn how to play Seven, a free British-English alternative to the Spelling Bee. Discover the rules, scoring, pangrams and ranks, then try today’s puzzle.";
 const url = siteAssetUrl("how-to-play/");
+// The address players type to reach Seven, e.g. playseven.uk. Installing from
+// it, rather than another copy of the site, keeps progress in one place.
+const siteAddress = new URL(CANONICAL_SITE_URL).host;
 
 export const metadata: Metadata = {
   title,
@@ -55,8 +58,8 @@ export default function HowToPlayPage() {
           <h2 id="alternative-title">A free Spelling Bee alternative</h2>
           <p>
             If you enjoy the New York Times Spelling Bee, Seven will feel
-            familiar: seven letters, a centre letter every word must use, and a
-            pangram to hunt for. Seven uses a British-English word list, so
+            familiar: seven letters, a centre letter every word must use, and at
+            least one pangram to hunt for. Seven uses a British-English word list, so
             British spellings count. Every puzzle is free, including all past
             puzzles, and there&apos;s no account to create.
           </p>
@@ -99,7 +102,9 @@ export default function HowToPlayPage() {
           <p>
             Shuffle the outer letters for a fresh look, review the words you&apos;ve
             found and share your score. Your progress is saved in this browser,
-            so you can return later.
+            so you can return later.{" "}
+            <a href="#home-screen">Add Seven to your Home Screen</a> to play full
+            screen and keep your progress safer.
           </p>
           <p>
             Visit <a href={`${PUZZLE_BASE_PATH}/puzzles/`}>All puzzles</a>{" "}to
@@ -109,6 +114,49 @@ export default function HowToPlayPage() {
             Once a puzzle&apos;s day is over, you can see its answers: open the
             puzzle, tap <strong>words found</strong> and choose{" "}
             <strong>Reveal all words</strong>.
+          </p>
+        </section>
+
+        <section className={styles.section} id="home-screen" aria-labelledby="home-screen-title">
+          <h2 id="home-screen-title">Add Seven to your Home Screen</h2>
+          <p>
+            From your Home Screen, Seven opens full screen like an app. It&apos;s
+            best to add it early, especially on an iPhone or iPad.
+          </p>
+
+          <h3>iPhone and iPad</h3>
+          <ol>
+            <li>Go to <strong>{siteAddress}</strong> in Safari.</li>
+            <li>
+              Tap <strong>Share</strong>. On iOS 26, tap <strong>⋯</strong> next
+              to the address bar first.
+            </li>
+            <li>Scroll down and choose <strong>Add to Home Screen</strong>.</li>
+            <li>
+              Leave <strong>Open as Web App</strong> on if you see it, then
+              tap <strong>Add</strong>.
+            </li>
+          </ol>
+          <p>
+            The Home Screen version keeps its own progress, so puzzles you&apos;ve
+            started in Safari won&apos;t appear there. Your progress is also safer:
+            Safari can clear a site&apos;s saved progress if you haven&apos;t
+            visited it for about a week.
+          </p>
+
+          <h3>Android</h3>
+          <ol>
+            <li>Go to <strong>{siteAddress}</strong> in Chrome.</li>
+            <li>Tap the <strong>⋮</strong> menu.</li>
+            <li>
+              Choose <strong>Install app</strong> or <strong>Add to Home
+              screen</strong>, then follow the prompts.
+            </li>
+          </ol>
+          <p>Your progress comes with you.</p>
+          <p className={styles.note}>
+            If you opened Seven from another app, such as Reddit, go
+            to {siteAddress} in Safari or Chrome first.
           </p>
         </section>
 
