@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   type CollectorEvent,
   createCollectorSender,
+  displayMode,
   randomUuid,
   GAME_EVENTS,
   trackGameEvent,
@@ -198,7 +199,7 @@ test("the collector sender includes the query string and device context", () => 
   const send = createCollectorSender("https://collect.example/e", {
     ...environment,
     location: () => "/seven/?date=2026-11-11",
-    context: () => ({ language: "en-GB", screen: "390x844", viewport: "390x664", touch: true }),
+    context: () => ({ language: "en-GB", screen: "390x844", viewport: "390x664", touch: true, display: "standalone" }),
   });
   send({ name: null });
   assert.deepEqual(JSON.parse(requests[0].init.body as string), {
@@ -209,6 +210,7 @@ test("the collector sender includes the query string and device context", () => 
     screen: "390x844",
     viewport: "390x664",
     touch: true,
+    display: "standalone",
   });
 });
 
@@ -234,4 +236,15 @@ test("randomUuid falls back to a version 4 UUID without crypto.randomUUID", () =
   });
   assert.equal(fallback, "ffffffff-ffff-4fff-bfff-ffffffffffff");
   assert.match(randomUuid(globalThis.crypto), /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+});
+
+test("displayMode tells the Home Screen app from a browser tab", () => {
+  const only = (mode: string) => (query: string) => query === `(display-mode: ${mode})`;
+  assert.equal(displayMode(only("standalone")), "standalone");
+  assert.equal(displayMode(only("fullscreen")), "fullscreen");
+  assert.equal(displayMode(only("minimal-ui")), "minimal-ui");
+  assert.equal(displayMode(only("browser")), "browser");
+  assert.equal(displayMode(() => false), "browser");
+  // Older iOS Home Screen apps set navigator.standalone without matching the query.
+  assert.equal(displayMode(() => false, true), "standalone");
 });
