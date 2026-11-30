@@ -58,8 +58,8 @@ export default function HowToPlayPage() {
           <h2 id="alternative-title">A free Spelling Bee alternative</h2>
           <p>
             If you enjoy the New York Times Spelling Bee, Seven will feel
-            familiar: seven letters, a centre letter every word must use, and a
-            pangram to hunt for. Seven uses a British-English word list, so
+            familiar: seven letters, a centre letter every word must use, and at
+            least one pangram to hunt for. Seven uses a British-English word list, so
             British spellings count. Every puzzle is free, including all past
             puzzles, and there&apos;s no account to create.
           </p>
@@ -102,7 +102,9 @@ export default function HowToPlayPage() {
           <p>
             Shuffle the outer letters for a fresh look, review the words you&apos;ve
             found and share your score. Your progress is saved in this browser,
-            so you can return later.
+            so you can return later.{" "}
+            <a href="#home-screen">Add Seven to your Home Screen</a> to play full
+            screen and keep your progress safer.
           </p>
           <p>
             Visit <a href={`${PUZZLE_BASE_PATH}/puzzles/`}>All puzzles</a>{" "}to

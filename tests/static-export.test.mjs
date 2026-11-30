@@ -135,6 +135,7 @@ test("exports a static how-to-play guide with repository-safe links and metadata
   assert.match(howToPlayHtml, /Hyphenated words and proper nouns are not accepted/);
   assert.match(howToPlayHtml, /A four-letter word earns one point/);
   assert.match(howToPlayHtml, /Find every word/);
+  assert.match(howToPlayHtml, /and at\s+least one pangram to hunt for/);
   assert.match(howToPlayHtml, /href="\/seven\/"/);
   assert.match(howToPlayHtml, /href="\/seven\/puzzles\/"/);
   assert.match(howToPlayHtml, /href="\/seven\/feedback\/"/);
@@ -220,6 +221,8 @@ test("exports an answers page per puzzle: words in the HTML once the day is over
 test("the how-to-play guide explains adding Seven to the Home Screen", () => {
   assert.match(howToPlayHtml, /<section[^>]*id="home-screen"[^>]*aria-labelledby="home-screen-title"/);
   assert.match(howToPlayHtml, /<h2 id="home-screen-title">Add Seven to your Home Screen<\/h2>/);
+  // "Play your way" links to the section from where it mentions saved progress.
+  assert.match(howToPlayHtml, /<a href="#home-screen">Add Seven to your Home Screen<\/a> to play full\s+screen and keep your progress safer\./);
   // iPhone and iPad: the Share route, including where iOS 26 moved Share.
   assert.match(howToPlayHtml, /<h3>iPhone and iPad<\/h3>/);
   assert.match(howToPlayHtml, /On iOS 26, tap <strong>⋯<\/strong>/);
