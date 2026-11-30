@@ -3,6 +3,7 @@
 import { ValidationError, useForm } from "@formspree/react";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  BRITISH_WORD_LIST_NOTE,
   NO_PUZZLE,
   normalizeSuggestedWord,
   parseFeedbackPrefill,
@@ -254,6 +255,13 @@ export default function FeedbackPage() {
             </div>
 
             {draft.kind === "word" ? (
+              <p className={`${styles.notice} ${styles.wordListNote}`} id="word-list-note">
+                <strong>{BRITISH_WORD_LIST_NOTE.lead}</strong>{" "}
+                {BRITISH_WORD_LIST_NOTE.detail}
+              </p>
+            ) : null}
+
+            {draft.kind === "word" ? (
               <div className={styles.field}>
                 <label htmlFor="suggested-word">Suggested word <strong>Required</strong></label>
                 <input
@@ -267,8 +275,8 @@ export default function FeedbackPage() {
                   spellCheck={false}
                   aria-invalid={Boolean(errors.suggestedWord)}
                   aria-describedby={errors.suggestedWord
-                    ? "word-error"
-                    : showReviewedNotice ? "word-help word-notice" : "word-help"}
+                    ? "word-list-note word-error"
+                    : showReviewedNotice ? "word-list-note word-help word-notice" : "word-list-note word-help"}
                   onChange={(event) => updateField("suggestedWord", event.target.value.toUpperCase())}
                   ref={wordRef}
                 />

@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import {
+  BRITISH_WORD_LIST_NOTE,
   explainReviewedWord,
   NO_PUZZLE,
   normalizeSuggestedWord,
@@ -125,4 +127,25 @@ test("explains words that have already been reviewed instead of sending them", (
   );
   // General feedback is never blocked by the reviewed list.
   assert.deepEqual(validateFeedback(draft({ message: "Please add ARMOR" }), entries, reviewed), {});
+});
+
+test("word suggestions state the British word-list policy above the word field", async () => {
+  assert.equal(BRITISH_WORD_LIST_NOTE.lead, "Seven uses a British-English word list.");
+  assert.match(BRITISH_WORD_LIST_NOTE.detail, /American spellings such as COLOR or CENTER/);
+  assert.match(BRITISH_WORD_LIST_NOTE.detail, /words mainly used in the US/);
+
+  const page = await readFile(new URL("../app/feedback/page.tsx", import.meta.url), "utf8");
+  const note = page.indexOf('id="word-list-note"');
+  const wordField = page.indexOf('id="suggested-word"');
+  assert.ok(note > 0 && note < wordField, "the note comes before the word field");
+  // Only word suggestions show it.
+  assert.match(page, /draft\.kind === "word" \? \(\s*<p className=\{`\$\{styles\.notice\} \$\{styles\.wordListNote\}`\} id="word-list-note">/);
+  assert.match(page, /BRITISH_WORD_LIST_NOTE\.lead/);
+  assert.match(page, /BRITISH_WORD_LIST_NOTE\.detail/);
+  // Screen readers hear it with the word field, whatever else is shown.
+  for (const describedBy of [
+    '"word-list-note word-error"',
+    '"word-list-note word-help word-notice"',
+    '"word-list-note word-help"',
+  ]) assert.ok(page.includes(describedBy), describedBy);
 });
