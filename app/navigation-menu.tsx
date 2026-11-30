@@ -12,7 +12,7 @@ import {
 import styles from "./navigation-menu.module.css";
 
 type NavigationMenuProps = {
-  current?: "today" | "puzzles" | "how-to-play" | "feedback";
+  current?: "today" | "puzzles" | "how-to-play" | "feedback" | "privacy";
   feedbackPuzzleDate?: string;
 };
 
@@ -185,6 +185,13 @@ export default function NavigationMenu({ current, feedbackPuzzleDate }: Navigati
         >
           <span>Feedback</span>
           {current === "feedback" ? <i aria-hidden="true">Current</i> : null}
+        </a>
+        <a
+          href={`${PUZZLE_BASE_PATH}/privacy/`}
+          aria-current={current === "privacy" ? "page" : undefined}
+        >
+          <span>Privacy</span>
+          {current === "privacy" ? <i aria-hidden="true">Current</i> : null}
         </a>
       </nav>
     </div>

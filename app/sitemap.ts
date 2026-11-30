@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: canonicalUrl("how-to-play/"), changeFrequency: "monthly", priority: 0.8 },
     { url: canonicalUrl("puzzles/"), changeFrequency: "daily", priority: 0.7 },
     { url: canonicalUrl("feedback/"), changeFrequency: "yearly", priority: 0.2 },
+    { url: canonicalUrl("privacy/"), changeFrequency: "yearly", priority: 0.1 },
     ...pastDates.map((date) => ({
       url: canonicalUrl(`daily/${date}/`),
       lastModified: date,
