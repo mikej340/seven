@@ -227,6 +227,11 @@
   line-height: 1.45;
 }
 
+/* A link within the small print keeps the small print's size. */
+.footer p a {
+  font-size: inherit;
+}
+
 .footer > div,
 .successActions {
   display: flex;

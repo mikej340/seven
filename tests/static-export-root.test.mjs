@@ -176,6 +176,7 @@ test("exports a root-domain sitemap and robots file", async () => {
   const robots = await readFile(new URL("../out/robots.txt", import.meta.url), "utf8");
   assert.ok(sitemap.includes("<loc>https://playseven.uk/</loc>"));
   assert.ok(sitemap.includes("<loc>https://playseven.uk/how-to-play/</loc>"));
+  assert.ok(sitemap.includes("<loc>https://playseven.uk/privacy/</loc>"));
   assert.match(sitemap, /<loc>https:\/\/playseven\.uk\/daily\/\d{4}-\d{2}-\d{2}\/<\/loc>/);
   assert.match(robots, /User-Agent: \*\nAllow: \/\n/);
   assert.match(robots, /Sitemap: https:\/\/playseven\.uk\/sitemap\.xml/);
@@ -205,4 +206,11 @@ test("answers pages use root-domain links", async () => {
 test("the Home Screen steps name the playseven.uk address", () => {
   assert.match(howToPlayHtml, /Go to <strong>playseven\.uk<\/strong> in Safari\./);
   assert.match(howToPlayHtml, /Go to <strong>playseven\.uk<\/strong> in Chrome\./);
+});
+
+test("exports a root-domain privacy page", async () => {
+  const privacyHtml = await readFile(new URL("privacy/index.html", out), "utf8");
+  assert.match(privacyHtml, /<link rel="canonical" href="https:\/\/playseven\.uk\/privacy\/"/);
+  assert.match(privacyHtml, /href="\/feedback\/"/);
+  assert.match(howToPlayHtml, /href="\/privacy\/"><span>Privacy<\/span>/);
 });

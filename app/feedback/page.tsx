@@ -358,7 +358,10 @@ export default function FeedbackPage() {
             ) : null}
 
             <footer className={styles.footer}>
-              <p>Name and email are optional. Submissions are processed by Formspree; please do not include sensitive information.</p>
+              <p>
+                Name and email are optional. Submissions are processed by Formspree; please do not include
+                sensitive information. See <a href={`${PUZZLE_BASE_PATH}/privacy/`}>Privacy</a>.
+              </p>
               <div>
                 <a href={backHref}>Back to puzzle</a>
                 <button type="submit" disabled={formState.submitting}>

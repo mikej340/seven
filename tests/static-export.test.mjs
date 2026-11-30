@@ -238,3 +238,25 @@ test("the how-to-play guide explains adding Seven to the Home Screen", () => {
   assert.match(howToPlayHtml, /Go to <strong>playseven\.uk<\/strong> in Chrome\./);
   assert.match(howToPlayHtml, /go\s+to (<!-- -->)?playseven\.uk(<!-- -->)? in Safari or Chrome first/);
 });
+
+test("exports a privacy page linked from the menu and the feedback form", async () => {
+  const privacyHtml = await readFile(new URL("../out/privacy/index.html", import.meta.url), "utf8");
+  assert.match(privacyHtml, /<title>Privacy – Seven<\/title>/);
+  assert.match(privacyHtml, /<link rel="canonical" href="https:\/\/playseven\.uk\/privacy\/"/);
+  assert.match(privacyHtml, /<h1>Privacy<\/h1>/);
+  assert.match(privacyHtml, /no accounts, no adverts and no cookies/);
+  // What is recorded, and what isn't.
+  assert.match(privacyHtml, /your IP address isn.{1,8}t stored/);
+  assert.match(privacyHtml, /but not the words\s+themselves/);
+  assert.match(privacyHtml, /playing in a browser or from your Home Screen/);
+  for (const service of ["GitHub Pages", "Cloudflare", "Umami", "Formspree"]) {
+    assert.ok(privacyHtml.includes(`>${service}</a>`), service);
+  }
+  assert.match(privacyHtml, /href="https:\/\/ico\.org\.uk\/make-a-complaint\/"/);
+  assert.match(privacyHtml, /href="\/seven\/feedback\/"/);
+  assert.match(privacyHtml, /aria-current="page"><span>Privacy<\/span>/);
+  // Every page's menu links to it.
+  for (const page of [html, archiveHtml, feedbackHtml, howToPlayHtml]) {
+    assert.match(page, /href="\/seven\/privacy\/"><span>Privacy<\/span>/);
+  }
+});
