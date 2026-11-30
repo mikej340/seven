@@ -130,7 +130,7 @@ test("uses root-relative navigation and feedback links", () => {
 
 test("exports a static how-to-play guide with root-domain links and metadata", () => {
   assert.match(howToPlayHtml, /<h1>How to play<\/h1>/);
-  assert.match(howToPlayHtml, /Hyphenated words and proper nouns are not accepted/);
+  assert.match(howToPlayHtml, /Words which normally use a hyphen and proper nouns are not accepted/);
   assert.match(howToPlayHtml, /A four-letter word earns one point/);
   assert.match(howToPlayHtml, /Find every word/);
   assert.match(howToPlayHtml, /href="\/"/);

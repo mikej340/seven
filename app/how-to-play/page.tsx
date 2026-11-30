@@ -42,26 +42,14 @@ export default function HowToPlayPage() {
           <h1>How to play</h1>
         </header>
 
-        <section className={styles.intro} aria-labelledby="welcome-title">
-          <h2 id="welcome-title">A new word puzzle every day</h2>
-          <p>
-            Seven is a free daily British-English word game. Make as many words
-            as you can from the seven letters, collect points and climb the ranks
-            at your own pace.
-          </p>
-          <a className={styles.primaryLink} href={`${PUZZLE_BASE_PATH}/`}>
-            Play today&apos;s puzzle
-          </a>
-        </section>
-
         <section className={styles.section} aria-labelledby="alternative-title">
           <h2 id="alternative-title">A free Spelling Bee alternative</h2>
           <p>
             If you enjoy the New York Times Spelling Bee, Seven will feel
             familiar: seven letters, a centre letter every word must use, and at
-            least one pangram to hunt for. Seven uses a British-English word list, so
-            British spellings count. Every puzzle is free, including all past
-            puzzles, and there&apos;s no account to create.
+            least one pangram to find. Seven uses a British-English word list, so
+            British spellings count; US spellings don&apos;t. Every puzzle is free,
+            including all past puzzles, and there&apos;s no account to create.
           </p>
           <p className={styles.note}>Seven is not affiliated with The New York Times.</p>
         </section>
@@ -71,7 +59,7 @@ export default function HowToPlayPage() {
           <ul>
             <li>Use only the seven letters shown. You can reuse a letter.</li>
             <li>Every word must have at least four letters and include the centre letter.</li>
-            <li>Hyphenated words and proper nouns are not accepted.</li>
+            <li>Words which normally use a hyphen and proper nouns are not accepted.</li>
           </ul>
           <p>
             Seven uses a British-English word list. If you think a valid word is
@@ -80,7 +68,7 @@ export default function HowToPlayPage() {
         </section>
 
         <section className={styles.section} aria-labelledby="points-title">
-          <h2 id="points-title">Score points</h2>
+          <h2 id="points-title">Scoring</h2>
           <p>
             A four-letter word earns one point. Words of five letters or more
             earn one point per letter. A <strong>pangram</strong> uses all seven
@@ -89,7 +77,7 @@ export default function HowToPlayPage() {
         </section>
 
         <section className={styles.section} aria-labelledby="ranks-title">
-          <h2 id="ranks-title">Climb the ranks</h2>
+          <h2 id="ranks-title">Ranks</h2>
           <p>
             Your rank rises as you earn a larger share of the puzzle&apos;s total
             points. Reach Genius at 70% of the available score. Find every word
@@ -97,12 +85,12 @@ export default function HowToPlayPage() {
           </p>
         </section>
 
-        <section className={styles.section} aria-labelledby="play-title">
-          <h2 id="play-title">Play your way</h2>
+        <section className={styles.section} aria-labelledby="features-title">
+          <h2 id="features-title">Features</h2>
           <p>
-            Shuffle the outer letters for a fresh look, review the words you&apos;ve
-            found and share your score. Your progress is saved in this browser,
-            so you can return later.{" "}
+            Shuffle the letters, review the words you&apos;ve found, share your
+            score with friends. Your progress is saved in this browser, so you can
+            return later.{" "}
             <a href="#home-screen">Add Seven to your Home Screen</a> to play full
             screen and keep your progress safer.
           </p>
