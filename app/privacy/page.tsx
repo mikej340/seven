@@ -24,7 +24,8 @@ export const metadata: Metadata = {
   },
 };
 
-const feedbackHref = `${PUZZLE_BASE_PATH}/feedback/`;
+const PRIVACY_EMAIL = "privacy@playseven.uk";
+const privacyEmailLink = <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>;
 
 export default function PrivacyPage() {
   return (
@@ -50,9 +51,8 @@ export default function PrivacyPage() {
           <h2 id="who-title">Who runs Seven</h2>
           <p>
             I make Seven on my own in the UK, and I&apos;m responsible for how this
-            information is used. To ask about your information, use
-            the <a href={feedbackHref}>Feedback</a> page and include your email
-            address so I can reply.
+            information is used. To ask about your information, email{" "}
+            {privacyEmailLink}.
           </p>
         </section>
 
@@ -154,9 +154,8 @@ export default function PrivacyPage() {
           </p>
           <p>
             You can ask what information I hold about you, or ask for it to be
-            corrected or deleted, through the <a href={feedbackHref}>Feedback</a>{" "}
-            page. If you&apos;re unhappy with how your information is handled, you
-            can{" "}
+            corrected or deleted, by emailing {privacyEmailLink}. If you&apos;re
+            unhappy with how your information is handled, you can{" "}
             <a href="https://ico.org.uk/make-a-complaint/">complain to the Information Commissioner&apos;s Office</a>.
           </p>
           <p className={styles.note}>Last updated 30 November 2026.</p>

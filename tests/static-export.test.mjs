@@ -253,7 +253,8 @@ test("exports a privacy page linked from the menu and the feedback form", async 
     assert.ok(privacyHtml.includes(`>${service}</a>`), service);
   }
   assert.match(privacyHtml, /href="https:\/\/ico\.org\.uk\/make-a-complaint\/"/);
-  assert.match(privacyHtml, /href="\/seven\/feedback\/"/);
+  // Questions about personal data go to a dedicated address, given twice.
+  assert.equal(privacyHtml.match(/<a href="mailto:privacy@playseven\.uk">privacy@playseven\.uk<\/a>/g)?.length, 2);
   assert.match(privacyHtml, /aria-current="page"><span>Privacy<\/span>/);
   // Every page's menu links to it.
   for (const page of [html, archiveHtml, feedbackHtml, howToPlayHtml]) {

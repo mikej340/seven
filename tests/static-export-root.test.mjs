@@ -211,6 +211,6 @@ test("the Home Screen steps name the playseven.uk address", () => {
 test("exports a root-domain privacy page", async () => {
   const privacyHtml = await readFile(new URL("privacy/index.html", out), "utf8");
   assert.match(privacyHtml, /<link rel="canonical" href="https:\/\/playseven\.uk\/privacy\/"/);
-  assert.match(privacyHtml, /href="\/feedback\/"/);
+  assert.match(privacyHtml, /href="mailto:privacy@playseven\.uk"/);
   assert.match(howToPlayHtml, /href="\/privacy\/"><span>Privacy<\/span>/);
 });
