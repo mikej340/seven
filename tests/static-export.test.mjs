@@ -250,6 +250,7 @@ test("exports a privacy page linked from the menu and the feedback form", async 
   assert.match(privacyHtml, /your IP address isn.{1,8}t stored/);
   assert.match(privacyHtml, /but not the words\s+themselves/);
   assert.match(privacyHtml, /playing in a browser or from your Home Screen/);
+  assert.match(privacyHtml, /keeps only the word, the puzzle and the time\s+it was sent/);
   for (const service of ["GitHub Pages", "Cloudflare", "Umami", "Formspree"]) {
     assert.ok(privacyHtml.includes(`>${service}</a>`), service);
   }

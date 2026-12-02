@@ -121,3 +121,55 @@ export function validateFeedback(
 
   return errors;
 }
+
+export type WordSuggestionPayload = {
+  word: string;
+  puzzleDate: string;
+  name: string;
+  email: string;
+  message: string;
+  gotcha: string;
+};
+
+/** The collector's /suggest endpoint, next to its event endpoint; null when unset. */
+export function suggestionEndpoint(collectorUrl: string): string | null {
+  if (!collectorUrl) return null;
+  try {
+    return new URL("/suggest", collectorUrl).href;
+  } catch {
+    return null;
+  }
+}
+
+const SUGGESTION_TIMEOUT_MS = 8000;
+
+/**
+ * Sends a word suggestion to Seven's collector. Returns false on any failure,
+ * including a rejection, so the caller can fall back to Formspree.
+ */
+export async function sendWordSuggestion(
+  endpoint: string | null,
+  suggestion: WordSuggestionPayload,
+  fetchImpl: typeof fetch = (...args) => fetch(...args),
+): Promise<boolean> {
+  if (!endpoint) return false;
+  try {
+    const response = await fetchImpl(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        v: 1,
+        word: suggestion.word,
+        puzzle: suggestion.puzzleDate,
+        name: suggestion.name || null,
+        email: suggestion.email || null,
+        message: suggestion.message || null,
+        gotcha: suggestion.gotcha,
+      }),
+      signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(SUGGESTION_TIMEOUT_MS) : undefined,
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
