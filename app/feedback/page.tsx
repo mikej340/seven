@@ -9,6 +9,8 @@ import {
   normalizeSuggestedWord,
   parseFeedbackPrefill,
   reviewedWordMessage,
+  sendWordSuggestion,
+  suggestionEndpoint,
   validateFeedback,
   type FeedbackDraft,
   type FeedbackErrors,
@@ -26,6 +28,9 @@ import NavigationMenu from "../navigation-menu";
 import styles from "./feedback.module.css";
 
 const FORMSPREE_FORM_ID = "maewgwlz";
+// Word suggestions go to Seven's collector, which checks the word and emails
+// it; Formspree is the fallback if the collector can't take it.
+const SUGGESTION_ENDPOINT = suggestionEndpoint(process.env.NEXT_PUBLIC_COLLECTOR_URL ?? "");
 
 type SubmissionFields = {
   feedback_type: string;
@@ -56,6 +61,8 @@ export default function FeedbackPage() {
   const [errors, setErrors] = useState<FeedbackErrors>({});
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [collectorSending, setCollectorSending] = useState(false);
+  const [sentToCollector, setSentToCollector] = useState(false);
   const [formState, submitToFormspree, resetSubmission] = useForm<SubmissionFields>(
     FORMSPREE_FORM_ID,
   );
@@ -89,9 +96,12 @@ export default function FeedbackPage() {
     queueMicrotask(() => void loadForm());
   }, [loadForm]);
 
+  const succeeded = formState.succeeded || sentToCollector;
+  const submitting = formState.submitting || collectorSending;
+
   useEffect(() => {
-    if (formState.succeeded) successRef.current?.focus();
-  }, [formState.succeeded]);
+    if (succeeded) successRef.current?.focus();
+  }, [succeeded]);
 
   const selectedPuzzle = useMemo(
     () => entries.find((entry) => entry.date === draft.puzzleDate),
@@ -124,6 +134,7 @@ export default function FeedbackPage() {
     }));
     setErrors({});
     resetSubmission();
+    setSentToCollector(false);
   };
 
   const focusFirstError = (nextErrors: FeedbackErrors) => {
@@ -143,7 +154,24 @@ export default function FeedbackPage() {
     }
 
     const formData = new FormData(event.currentTarget);
+    const gotcha = String(formData.get("_gotcha") ?? "");
     const puzzle = entries.find((entry) => entry.date === draft.puzzleDate);
+    if (draft.kind === "word" && puzzle && SUGGESTION_ENDPOINT) {
+      setCollectorSending(true);
+      const sent = await sendWordSuggestion(SUGGESTION_ENDPOINT, {
+        word: normalizeSuggestedWord(draft.suggestedWord),
+        puzzleDate: puzzle.date,
+        name: draft.name.trim(),
+        email: draft.email.trim(),
+        message: draft.message.trim(),
+        gotcha,
+      });
+      setCollectorSending(false);
+      if (sent) {
+        setSentToCollector(true);
+        return;
+      }
+    }
     await submitToFormspree({
       feedback_type: draft.kind === "general" ? "General feedback" : "Word suggestion",
       puzzle_date: puzzle?.date ?? "Not puzzle-specific",
@@ -158,12 +186,13 @@ export default function FeedbackPage() {
       subject: draft.kind === "general"
         ? "Seven feedback: General"
         : "Seven feedback: Word suggestion",
-      _gotcha: String(formData.get("_gotcha") ?? ""),
+      _gotcha: gotcha,
     });
   };
 
   const sendAnother = () => {
     resetSubmission();
+    setSentToCollector(false);
     setDraft((current) => ({ ...current, message: "", suggestedWord: "" }));
     setErrors({});
   };
@@ -187,7 +216,7 @@ export default function FeedbackPage() {
             <p>{loadError}</p>
             <button type="button" onClick={() => void loadForm()}>Try again</button>
           </section>
-        ) : formState.succeeded ? (
+        ) : succeeded ? (
           <section className={styles.success} aria-live="polite">
             <span aria-hidden="true">✓</span>
             <h2 ref={successRef} tabIndex={-1}>Thank you</h2>
@@ -359,13 +388,14 @@ export default function FeedbackPage() {
 
             <footer className={styles.footer}>
               <p>
-                Name and email are optional. Submissions are processed by Formspree; please do not include
-                sensitive information. See <a href={`${PUZZLE_BASE_PATH}/privacy/`}>Privacy</a>.
+                Name and email are optional. Feedback is sent through Formspree, and word suggestions through
+                Cloudflare; please do not include sensitive information.
+                See <a href={`${PUZZLE_BASE_PATH}/privacy/`}>Privacy</a>.
               </p>
               <div>
                 <a href={backHref}>Back to puzzle</a>
-                <button type="submit" disabled={formState.submitting}>
-                  {formState.submitting ? "Sending…" : "Send feedback"}
+                <button type="submit" disabled={submitting}>
+                  {submitting ? "Sending…" : "Send feedback"}
                 </button>
               </div>
             </footer>
