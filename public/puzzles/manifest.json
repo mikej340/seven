@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "timeZone": "UTC",
   "startDate": "2026-08-08",
-  "endDate": "2026-12-06",
+  "endDate": "2026-12-13",
   "source": {
     "dictionarySha256": "0089b56e4ea2133902ac27e2c1a8b452ed1e2884c6bf525616a01e7e62a26293",
     "dictionaryAdditionsSha256": "f1108248ff325050d909fed7dc83fcb860c58128224f0a019366404f7a5f2f96",
@@ -1219,6 +1219,76 @@
       "wordCount": 44,
       "pangramCount": 1,
       "maximumScore": 179
+    },
+    {
+      "id": "2026-12-07",
+      "date": "2026-12-07",
+      "month": "2026-12",
+      "letters": "acilmty",
+      "centre": "t",
+      "wordCount": 44,
+      "pangramCount": 3,
+      "maximumScore": 258
+    },
+    {
+      "id": "2026-12-08",
+      "date": "2026-12-08",
+      "month": "2026-12",
+      "letters": "abeklnt",
+      "centre": "b",
+      "wordCount": 52,
+      "pangramCount": 1,
+      "maximumScore": 211
+    },
+    {
+      "id": "2026-12-09",
+      "date": "2026-12-09",
+      "month": "2026-12",
+      "letters": "ackoprt",
+      "centre": "c",
+      "wordCount": 51,
+      "pangramCount": 1,
+      "maximumScore": 218
+    },
+    {
+      "id": "2026-12-10",
+      "date": "2026-12-10",
+      "month": "2026-12",
+      "letters": "adimpry",
+      "centre": "m",
+      "wordCount": 34,
+      "pangramCount": 1,
+      "maximumScore": 136
+    },
+    {
+      "id": "2026-12-11",
+      "date": "2026-12-11",
+      "month": "2026-12",
+      "letters": "ghiortu",
+      "centre": "o",
+      "wordCount": 44,
+      "pangramCount": 1,
+      "maximumScore": 179
+    },
+    {
+      "id": "2026-12-12",
+      "date": "2026-12-12",
+      "month": "2026-12",
+      "letters": "cehnorv",
+      "centre": "n",
+      "wordCount": 43,
+      "pangramCount": 1,
+      "maximumScore": 206
+    },
+    {
+      "id": "2026-12-13",
+      "date": "2026-12-13",
+      "month": "2026-12",
+      "letters": "eimnrtw",
+      "centre": "w",
+      "wordCount": 37,
+      "pangramCount": 1,
+      "maximumScore": 178
     }
   ]
 }
