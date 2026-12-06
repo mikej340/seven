@@ -108,10 +108,19 @@ export default function PrivacyPage() {
         <section className={styles.section} aria-labelledby="feedback-title">
           <h2 id="feedback-title">Feedback and word suggestions</h2>
           <p>
-            The Feedback form sends what you enter, including your name and email
-            address if you give them, to Formspree, which emails it to me. I use
-            your email address only to reply to you. Messages stay in my email;
-            ask and I&apos;ll delete yours.
+            General feedback is sent, with your name and email address if you
+            give them, to Formspree, which emails it to me.
+          </p>
+          <p>
+            Word suggestions go to Seven&apos;s own service on Cloudflare. It
+            checks the word fits the puzzle, emails everything you entered to me
+            through Cloudflare, and keeps only the word, the puzzle and the time
+            it was sent. If that service isn&apos;t working, the suggestion is
+            sent through Formspree instead.
+          </p>
+          <p>
+            I use your email address only to reply to you. Messages stay in my
+            email; ask and I&apos;ll delete yours.
           </p>
           <p>
             A word you suggest may be added to the word list, or shown in the game
@@ -129,7 +138,8 @@ export default function PrivacyPage() {
             </li>
             <li>
               <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>{" "}
-              runs Seven&apos;s analytics.
+              runs Seven&apos;s analytics, and stores and emails word
+              suggestions.
             </li>
             <li>
               <a href="https://umami.is/privacy">Umami</a> provides further
@@ -158,7 +168,7 @@ export default function PrivacyPage() {
             unhappy with how your information is handled, you can{" "}
             <a href="https://ico.org.uk/make-a-complaint/">complain to the Information Commissioner&apos;s Office</a>.
           </p>
-          <p className={styles.note}>Last updated 30 November 2026.</p>
+          <p className={styles.note}>Last updated 2 December 2026.</p>
         </section>
 
         <footer className={styles.footer}>

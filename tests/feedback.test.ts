@@ -9,6 +9,8 @@ import {
   normalizeSuggestedWord,
   parseFeedbackPrefill,
   reviewedWordMessage,
+  sendWordSuggestion,
+  suggestionEndpoint,
   validateFeedback,
   validateSuggestedWord,
   WORD_SUGGESTION_HELP,
@@ -159,4 +161,54 @@ test("the word field's help line gives the puzzle rules a suggestion must meet",
 
   const page = await readFile(new URL("../app/feedback/page.tsx", import.meta.url), "utf8");
   assert.match(page, /<span className=\{styles\.help\} id="word-help">\{WORD_SUGGESTION_HELP\}<\/span>/);
+});
+
+test("word suggestions go to the collector's /suggest endpoint", () => {
+  assert.equal(suggestionEndpoint("https://collect.playseven.uk/e"), "https://collect.playseven.uk/suggest");
+  assert.equal(suggestionEndpoint("http://localhost:8787/e"), "http://localhost:8787/suggest");
+  assert.equal(suggestionEndpoint(""), null);
+  assert.equal(suggestionEndpoint("not a url"), null);
+});
+
+test("sendWordSuggestion posts the suggestion and reports whether the collector took it", async () => {
+  const calls: Array<{ url: string; init: RequestInit }> = [];
+  const ok = await sendWordSuggestion(
+    "https://collect.playseven.uk/suggest",
+    { word: "BONNET", puzzleDate: "2026-12-01", name: "", email: "sam@example.com", message: "A hat.", gotcha: "" },
+    async (url, init) => {
+      calls.push({ url: String(url), init: init ?? {} });
+      return new Response(null, { status: 204 });
+    },
+  );
+  assert.equal(ok, true);
+  assert.equal(calls[0]?.url, "https://collect.playseven.uk/suggest");
+  assert.equal(calls[0]?.init.method, "POST");
+  assert.deepEqual(JSON.parse(String(calls[0]?.init.body)), {
+    v: 1,
+    word: "BONNET",
+    puzzle: "2026-12-01",
+    name: null,
+    email: "sam@example.com",
+    message: "A hat.",
+    gotcha: "",
+  });
+});
+
+test("sendWordSuggestion returns false so the form can fall back to Formspree", async () => {
+  const payload = { word: "BONNET", puzzleDate: "2026-12-01", name: "", email: "", message: "", gotcha: "" };
+  for (const status of [400, 429, 502, 503]) {
+    assert.equal(await sendWordSuggestion("https://c.test/suggest", payload, async () => new Response(null, { status })), false);
+  }
+  assert.equal(await sendWordSuggestion("https://c.test/suggest", payload, async () => {
+    throw new TypeError("Failed to fetch");
+  }), false);
+  assert.equal(await sendWordSuggestion(null, payload, async () => new Response(null, { status: 204 })), false);
+});
+
+test("the feedback form tries the collector for word suggestions before Formspree", async () => {
+  const page = await readFile(new URL("../app/feedback/page.tsx", import.meta.url), "utf8");
+  const collector = page.indexOf("await sendWordSuggestion(");
+  const formspree = page.indexOf("await submitToFormspree(");
+  assert.ok(collector > 0 && collector < formspree);
+  assert.match(page, /draft\.kind === "word" && puzzle && SUGGESTION_ENDPOINT/);
 });
