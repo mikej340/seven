@@ -3,6 +3,7 @@ import type { GameStats } from "@/lib/game-rules";
 import { keepFocusOnClick, keyboardAction, readKeyPress } from "@/lib/keyboard";
 import { PUZZLE_BASE_PATH } from "@/lib/puzzles";
 import NavigationMenu from "../navigation-menu";
+import { AmbientDecor } from "./ambient-decor";
 import { FoundWordsDialog } from "./found-words-dialog";
 import { GameSummary } from "./game-summary";
 import { LetterWheel } from "./letter-wheel";
@@ -89,12 +90,7 @@ function ReadyGame({ controller, game, stats, answersView }: ReadyGameProps) {
 
   return (
     <main className={`page-shell${modalOpen ? " has-modal" : ""}`}>
-      <div className="ambient-leaves ambient-leaves-left" aria-hidden="true">
-        <i /><i /><i />
-      </div>
-      <div className="ambient-leaves ambient-leaves-right" aria-hidden="true">
-        <i /><i /><i />
-      </div>
+      <AmbientDecor />
 
       <section
         className={`game-card ${stats.gameComplete ? "is-complete" : ""}`}

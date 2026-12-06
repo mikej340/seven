@@ -15,7 +15,7 @@ button { font: inherit; }
   overflow: hidden;
   background:
     radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.88) 0 22%, transparent 57%),
-    linear-gradient(145deg, #faf6ed 0%, #f2ebdd 100%);
+    linear-gradient(145deg, var(--page-from) 0%, var(--page-to) 100%);
 }
 .social-card time { position: absolute; top: 18px; right: 32px; font-size: 34px; }
 .social-card .wheel-frame { position: absolute; top: 0; left: 320px; width: 560px; height: 548px; }

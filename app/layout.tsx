@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { CANONICAL_SITE_URL, SITE_URL, siteAssetUrl } from "@/lib/site";
-import { CURRENT_SEASON } from "@/lib/season";
+import { CURRENT_SEASON, seasonPaper } from "@/lib/season";
 import { PageViewTracker } from "./page-view-tracker";
 import "./globals.css";
 
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f7f2e7",
+  themeColor: seasonPaper(),
 };
 
 export default function RootLayout({
