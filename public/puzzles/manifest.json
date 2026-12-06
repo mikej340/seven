@@ -5,7 +5,7 @@
   "endDate": "2026-12-13",
   "source": {
     "dictionarySha256": "0089b56e4ea2133902ac27e2c1a8b452ed1e2884c6bf525616a01e7e62a26293",
-    "dictionaryAdditionsSha256": "f1108248ff325050d909fed7dc83fcb860c58128224f0a019366404f7a5f2f96",
+    "dictionaryAdditionsSha256": "e4c21f5adbbe4e90e16be3c3c0248d24881920a7da3b8f58f15859d156afbc47",
     "scowlRelease": "rel-2026.02.25",
     "frequencySource": "wordfreq 3.1.1, English large wordlist"
   },
