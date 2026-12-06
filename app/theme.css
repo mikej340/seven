@@ -14,6 +14,9 @@
   --button-primary-ink: #fffaf1;
 
   /* Seasonal layer: default (spring/summer green). Override per season below. */
+  --page-from: #faf6ed;
+  --page-to: #f2ebdd;
+  --panel-rgb: 255 252 245;
   --ink: #283520;
   --muted: #6e7663;
   --petal-1-light: #788760; --petal-1-dark: #536445;
@@ -25,6 +28,7 @@
   --progress-from: #5f7544;
   --progress-to: #97a85b;
   --progress-thumb: #6f8647;
+  --progress-track: #dddcca;
   --decor-leaf-light: #78805c;
   --decor-leaf-dark: #4d5b39;
   --wheel-glow: rgba(212, 216, 187, 0.2);
@@ -75,4 +79,35 @@
   --success-glow: 65 93 71;
   --success-tint: 246 248 239;
   --success-tint-peak: 237 243 227;
+}
+
+:root[data-season="winter"] {
+  /* Snowy lavender page. Winter is the one season that repaints the paper. */
+  --paper: #eceaf5;
+  --page-from: #f3f2f9;
+  --page-to: #e3e1f0;
+  --panel-rgb: 250 250 255;
+  --ink: #262b45;
+  --muted: #6b6f86;
+  /* Navy, slate and periwinkle leaves, matched to the winter mockup. */
+  --petal-1-light: #5a6488; --petal-1-dark: #343c5e;
+  --petal-2-light: #8a84a3; --petal-2-dark: #67627f;
+  --petal-3-light: #a3a8cf; --petal-3-dark: #7f86b4;
+  --petal-4-light: #5f6a8e; --petal-4-dark: #434d70;
+  --petal-5-light: #4e5878; --petal-5-dark: #333b58;
+  --petal-6-light: #4f6690; --petal-6-dark: #34486f;
+  --progress-from: #2f3f6a;
+  --progress-to: #6f86b8;
+  --progress-thumb: #4b608e;
+  --progress-track: #dcdbeb;
+  --decor-leaf-light: #b9bdd8;
+  --decor-leaf-dark: #9097bd;
+  --decor-snow: #ffffff;
+  --wheel-glow: rgba(255, 255, 255, 0.55);
+  --wheel-halo-line: rgba(90, 100, 150, 0.14);
+  --wheel-halo-shadow: rgba(140, 150, 200, 0.16);
+  --card-rule: #a9aed0;
+  --card-leaf: #b9bdd8;
+  /* Success keeps the default green; the leaves are all blue or violet, so an
+     accepted word never reads as one of them. */
 }

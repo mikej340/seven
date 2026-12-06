@@ -48,7 +48,8 @@ A new release does not require an A–Z run or a visual review of every card.
 - Cards are rendered in the season active at generation time
   (`CURRENT_SEASON` in `lib/season.ts`), using the same colour variables as the
   game (`app/theme.css`). Each new manifest entry records its `season`, which
-  selects the alt text (“six green leaves” or “six autumn leaves”). Entries
+  selects the alt text (“six green leaves”, “six autumn leaves” or “six winter
+  leaves”). Entries
   made before seasons have no `season` field and are described as green.
   Changing season does not alter existing cards; regenerate them only
   deliberately, by removing their PNGs and manifest entries first.
