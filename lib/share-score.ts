@@ -79,6 +79,8 @@ const readThemeColours = () => {
   const style = typeof document === "undefined" ? undefined : getComputedStyle(document.documentElement);
   const read = (name: string, fallback: string) => style?.getPropertyValue(name).trim() || fallback;
   return {
+    pageFrom: read("--page-from", "#faf6ed"),
+    pageTo: read("--page-to", "#f2ebdd"),
     ink: read("--ink", "#283520"),
     muted: read("--muted", "#6e7663"),
     plum: read("--plum", "#67283d"),
@@ -114,8 +116,8 @@ export const createScoreCardPng = (data: ScoreCardData) => {
 
   const sans = '"Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif';
   const background = context.createLinearGradient(0, 0, CARD_WIDTH, CARD_HEIGHT);
-  background.addColorStop(0, "#faf6ed");
-  background.addColorStop(1, "#f2ebdd");
+  background.addColorStop(0, theme.pageFrom);
+  background.addColorStop(1, theme.pageTo);
   context.fillStyle = background;
   context.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
 

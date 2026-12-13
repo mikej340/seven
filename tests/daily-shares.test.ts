@@ -30,6 +30,7 @@ test("card alt text describes the leaves in the season the card was rendered in"
   assert.match(shareCardText(puzzle).alt, /on six green leaves,/);
   assert.match(shareCardText(puzzle, "default").alt, /on six green leaves,/);
   assert.match(shareCardText(puzzle, "autumn").alt, /on six autumn leaves,/);
+  assert.match(shareCardText(puzzle, "winter").alt, /on six winter leaves,/);
   // Cards made before seasons have no season field and stay described as green.
   assert.match(shareCardPreviewMarkdown(card, "abc123", "editor/seven"), /six green leaves/);
   assert.match(shareCardPreviewMarkdown({ ...card, season: "autumn" }, "abc123", "editor/seven"), /six autumn leaves/);

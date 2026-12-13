@@ -19,6 +19,7 @@ export type ShareCardManifest = { schemaVersion: 1; cards: ShareCard[] };
 const LEAF_DESCRIPTION: Record<Season, string> = {
   default: "six green leaves",
   autumn: "six autumn leaves",
+  winter: "six winter leaves",
 };
 
 export function shareCardText(puzzle: SharePuzzle, season: Season = "default") {
