@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { seasonPaper } from "@/lib/season";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -13,8 +14,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: `${basePath}/`,
     display: "standalone",
     orientation: "portrait",
-    background_color: "#f7f2e7",
-    theme_color: "#f7f2e7",
+    background_color: seasonPaper(),
+    theme_color: seasonPaper(),
     icons: [
       {
         src: `${basePath}/icons/icon-192.png`,
