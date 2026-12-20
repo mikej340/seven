@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "timeZone": "UTC",
   "startDate": "2026-08-08",
-  "endDate": "2026-12-20",
+  "endDate": "2026-12-27",
   "source": {
     "dictionarySha256": "0089b56e4ea2133902ac27e2c1a8b452ed1e2884c6bf525616a01e7e62a26293",
-    "dictionaryAdditionsSha256": "e4c21f5adbbe4e90e16be3c3c0248d24881920a7da3b8f58f15859d156afbc47",
+    "dictionaryAdditionsSha256": "d1922651c13e9c5d9ad5d9da08851e393e4fb56c7ac0bf02d969b685a06e9477",
     "scowlRelease": "rel-2026.02.25",
     "frequencySource": "wordfreq 3.1.1, English large wordlist"
   },
@@ -1359,6 +1359,76 @@
       "wordCount": 44,
       "pangramCount": 1,
       "maximumScore": 173
+    },
+    {
+      "id": "2026-12-21",
+      "date": "2026-12-21",
+      "month": "2026-12",
+      "letters": "abelrvy",
+      "centre": "y",
+      "wordCount": 45,
+      "pangramCount": 2,
+      "maximumScore": 209
+    },
+    {
+      "id": "2026-12-22",
+      "date": "2026-12-22",
+      "month": "2026-12",
+      "letters": "acdnoru",
+      "centre": "a",
+      "wordCount": 43,
+      "pangramCount": 1,
+      "maximumScore": 180
+    },
+    {
+      "id": "2026-12-23",
+      "date": "2026-12-23",
+      "month": "2026-12",
+      "letters": "adflnow",
+      "centre": "l",
+      "wordCount": 41,
+      "pangramCount": 1,
+      "maximumScore": 146
+    },
+    {
+      "id": "2026-12-24",
+      "date": "2026-12-24",
+      "month": "2026-12",
+      "letters": "acenptx",
+      "centre": "c",
+      "wordCount": 33,
+      "pangramCount": 1,
+      "maximumScore": 168
+    },
+    {
+      "id": "2026-12-25",
+      "date": "2026-12-25",
+      "month": "2026-12",
+      "letters": "ceilmnt",
+      "centre": "c",
+      "wordCount": 39,
+      "pangramCount": 2,
+      "maximumScore": 242
+    },
+    {
+      "id": "2026-12-26",
+      "date": "2026-12-26",
+      "month": "2026-12",
+      "letters": "eflortv",
+      "centre": "v",
+      "wordCount": 40,
+      "pangramCount": 1,
+      "maximumScore": 196
+    },
+    {
+      "id": "2026-12-27",
+      "date": "2026-12-27",
+      "month": "2026-12",
+      "letters": "einoqtu",
+      "centre": "u",
+      "wordCount": 33,
+      "pangramCount": 1,
+      "maximumScore": 171
     }
   ]
 }
