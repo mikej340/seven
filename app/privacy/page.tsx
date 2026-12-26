@@ -168,7 +168,7 @@ export default function PrivacyPage() {
             unhappy with how your information is handled, you can{" "}
             <a href="https://ico.org.uk/make-a-complaint/">complain to the Information Commissioner&apos;s Office</a>.
           </p>
-          <p className={styles.note}>Last updated 2 December 2026.</p>
+          <p className={styles.note}>Last updated 26 December 2026.</p>
         </section>
 
         <footer className={styles.footer}>
