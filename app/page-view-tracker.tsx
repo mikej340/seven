@@ -11,7 +11,7 @@ function PageViewTrackerInner() {
   const lastPage = useRef<string | null>(null);
 
   useEffect(() => {
-    // Query-only changes (e.g. ?date=) count as page views, as in Umami.
+    // Query-only changes (e.g. ?date=) count as page views.
     const page = `${pathname}?${search}`;
     // The ref also absorbs React's development double-run of effects.
     if (lastPage.current === page) return;

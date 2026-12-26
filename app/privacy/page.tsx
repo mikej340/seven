@@ -96,8 +96,7 @@ export default function PrivacyPage() {
           </p>
           <p>
             These records are kept to compare puzzles over time. Seven&apos;s own
-            analytics run on Cloudflare, and Umami, a cookie-free analytics
-            service, records similar information.
+            analytics run on Cloudflare.
           </p>
           <p>
             If you block analytics with a browser setting or extension, the game
@@ -140,10 +139,6 @@ export default function PrivacyPage() {
               <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>{" "}
               runs Seven&apos;s analytics, and stores and emails word
               suggestions.
-            </li>
-            <li>
-              <a href="https://umami.is/privacy">Umami</a> provides further
-              cookie-free analytics.
             </li>
             <li>
               <a href="https://formspree.io/legal/privacy-policy/">Formspree</a>{" "}

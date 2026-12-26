@@ -5,7 +5,6 @@ import { PageViewTracker } from "./page-view-tracker";
 import "./globals.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const analyticsDomain = process.env.NEXT_PUBLIC_UMAMI_DOMAIN ?? "mikej340.github.io";
 const pageTitle = "Seven – A Free Spelling Bee Alternative (British-English)";
 const pageDescription =
   "Love the NYT Spelling Bee? Try Seven, a free daily British-English word game. Find words, discover pangrams and climb the ranks at your own pace.";
@@ -73,14 +72,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-season={CURRENT_SEASON}>
-      <head>
-        <script
-          defer
-          src="https://cloud.umami.is/script.js"
-          data-website-id="37db4623-e4fa-4e9a-9c91-f2fcdad09529"
-          data-domains={analyticsDomain}
-        />
-      </head>
       <body className="antialiased">
         <PageViewTracker />
         {children}

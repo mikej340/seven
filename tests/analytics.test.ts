@@ -13,12 +13,11 @@ import {
 } from "../lib/analytics.ts";
 
 test("sends a named game event and its non-identifying properties", () => {
-  const calls: unknown[][] = [];
+  const events: CollectorEvent[] = [];
   const target = {
-    umami: {
-      track(...values: unknown[]) {
-        calls.push(values);
-      },
+    collector: (event: CollectorEvent) => {
+      events.push(event);
+      return Promise.resolve(true);
     },
   };
 
@@ -30,28 +29,22 @@ test("sends a named game event and its non-identifying properties", () => {
     ),
     true,
   );
-  assert.deepEqual(calls, [
-    ["rank-reached", { puzzle: "2026-08-23", rank: "Great" }],
+  assert.deepEqual(events, [
+    { name: "rank-reached", props: { puzzle: "2026-08-23", rank: "Great" } },
   ]);
 });
 
-test("silently skips analytics when the tracker is unavailable or fails", () => {
+test("silently skips analytics when the collector is unavailable or fails", () => {
+  const data = { puzzle: "2026-08-23" };
+  assert.equal(trackGameEvent(GAME_EVENTS.puzzleEngaged, data), false);
+  assert.equal(trackGameEvent(GAME_EVENTS.puzzleEngaged, data, {}), false);
+  assert.equal(trackGameEvent(GAME_EVENTS.puzzleEngaged, data, { collector: () => false }), false);
   assert.equal(
-    trackGameEvent(GAME_EVENTS.puzzleEngaged, { puzzle: "2026-08-23" }, {}),
-    false,
-  );
-  assert.equal(
-    trackGameEvent(
-      GAME_EVENTS.puzzleEngaged,
-      { puzzle: "2026-08-23" },
-      {
-        umami: {
-          track() {
-            throw new Error("blocked");
-          },
-        },
+    trackGameEvent(GAME_EVENTS.puzzleEngaged, data, {
+      collector: () => {
+        throw new Error("broken");
       },
-    ),
+    }),
     false,
   );
 });
@@ -131,67 +124,27 @@ test("the collector sender reports rejected and failed requests as undelivered",
   assert.equal(broken({ name: null }), false);
 });
 
-test("game events go to both Umami and the collector", () => {
-  const umamiCalls: unknown[][] = [];
-  const collectorCalls: CollectorEvent[] = [];
-  const result = trackGameEvent(GAME_EVENTS.pangramFound, { puzzle: "2026-11-17" }, {
-    umami: { track: (...values: unknown[]) => void umamiCalls.push(values) },
-    collector: (event) => {
-      collectorCalls.push(event);
-      return Promise.resolve(true);
-    },
-  });
-  assert.equal(result, true);
-  assert.deepEqual(umamiCalls, [["pangram-found", { puzzle: "2026-11-17" }]]);
-  assert.deepEqual(collectorCalls, [{ name: "pangram-found", props: { puzzle: "2026-11-17" } }]);
-});
-
-test("a game event counts as tracked when only one destination accepts it", () => {
-  const blockedUmami = { track() { throw new Error("blocked"); } };
-  assert.equal(
-    trackGameEvent(GAME_EVENTS.puzzleEngaged, { puzzle: "2026-11-17" }, { umami: blockedUmami, collector: () => Promise.resolve(true) }),
-    true,
-  );
-  assert.equal(
-    trackGameEvent(GAME_EVENTS.puzzleEngaged, { puzzle: "2026-11-17" }, { collector: () => false }),
-    false,
-  );
-  assert.equal(
-    trackGameEvent(GAME_EVENTS.puzzleEngaged, { puzzle: "2026-11-17" }, {
-      umami: { track() {} },
-      collector: () => {
-        throw new Error("broken");
-      },
-    }),
-    true,
-  );
-});
-
-test("async delivery succeeds when Umami or the collector confirms it", async () => {
+test("async delivery succeeds only when the collector confirms it", async () => {
   const data = { puzzle: "2026-11-16", score: 10 };
-  const failingUmami = { track: async () => ({ ok: false }) };
-  const goodUmami = { track: async () => undefined };
-  assert.equal(await trackGameEventAsync(GAME_EVENTS.puzzleScoreSnapshot, data, { umami: failingUmami, collector: () => Promise.resolve(true) }), true);
-  assert.equal(await trackGameEventAsync(GAME_EVENTS.puzzleScoreSnapshot, data, { collector: () => Promise.resolve(true) }), true);
-  assert.equal(await trackGameEventAsync(GAME_EVENTS.puzzleScoreSnapshot, data, { umami: goodUmami, collector: () => Promise.resolve(false) }), true);
-  assert.equal(await trackGameEventAsync(GAME_EVENTS.puzzleScoreSnapshot, data, { umami: failingUmami, collector: () => Promise.resolve(false) }), false);
-  assert.equal(await trackGameEventAsync(GAME_EVENTS.puzzleScoreSnapshot, data, { umami: failingUmami, collector: () => false }), false);
+  const deliver = (collector?: () => false | Promise<boolean>) =>
+    trackGameEventAsync(GAME_EVENTS.puzzleScoreSnapshot, data, { collector });
+  assert.equal(await deliver(() => Promise.resolve(true)), true);
+  assert.equal(await deliver(() => Promise.resolve(false)), false);
+  assert.equal(await deliver(() => false), false);
+  assert.equal(await deliver(), false);
 });
 
-test("page views go only to the collector, with the referrer", () => {
-  const umamiCalls: unknown[] = [];
-  const collectorCalls: CollectorEvent[] = [];
+test("page views carry the referrer and no name", () => {
+  const events: CollectorEvent[] = [];
   const target = {
-    umami: { track: (...values: unknown[]) => void umamiCalls.push(values) },
     collector: (event: CollectorEvent) => {
-      collectorCalls.push(event);
+      events.push(event);
       return Promise.resolve(true);
     },
   };
   assert.equal(trackPageView("https://news.example/", target), true);
   assert.equal(trackPageView(undefined, {}), false);
-  assert.deepEqual(umamiCalls, []);
-  assert.deepEqual(collectorCalls, [{ name: null, referrer: "https://news.example/" }]);
+  assert.deepEqual(events, [{ name: null, referrer: "https://news.example/" }]);
 });
 
 test("the collector sender includes the query string and device context", () => {

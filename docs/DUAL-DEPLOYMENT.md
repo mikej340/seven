@@ -78,16 +78,11 @@ secret and automatic-deployment variable.
 
 ## Analytics
 
-Both targets retain the same Umami website ID. `NEXT_PUBLIC_UMAMI_DOMAIN`
-sets the script's domain filter to the build's public hostname
-(`mikej340.github.io` or `playseven.uk`), allowing both deployments to report
-without changing the existing tracker identity.
-
-Both builds also set `NEXT_PUBLIC_COLLECTOR_URL` to the first-party collector
+Both builds set `NEXT_PUBLIC_COLLECTOR_URL` to the first-party collector
 (`https://collect.playseven.uk/e`, source in the `seven-analytics` repository).
-`lib/analytics.ts` sends every named event to Umami and the collector, and
-`app/page-view-tracker.tsx` sends collector page views, including query-only
-navigation (Umami records its own). Collector events carry the path and query
+`lib/analytics.ts` sends every named event to it, and
+`app/page-view-tracker.tsx` sends page views, including query-only
+navigation. Events carry the path and query
 string, browser language, screen and viewport size, and whether the device has
 a touchscreen; the collector removes ad click IDs and derives the device type.
 When the variable is unset, as in `npm run dev`, nothing is sent to the

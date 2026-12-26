@@ -163,12 +163,9 @@ test("exports installable root-domain PWA metadata", async () => {
   );
 });
 
-test("allows playseven.uk to use the existing Umami site", () => {
-  assert.match(
-    html,
-    /data-website-id="37db4623-e4fa-4e9a-9c91-f2fcdad09529"/,
-  );
-  assert.match(html, /data-domains="playseven\.uk"/);
+test("loads no third-party analytics on playseven.uk", () => {
+  assert.doesNotMatch(html, /umami/i);
+  assert.doesNotMatch(html, /<script[^>]*\ssrc="(?:https?:)?\/\//);
 });
 
 test("exports a root-domain sitemap and robots file", async () => {
