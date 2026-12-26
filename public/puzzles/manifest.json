@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "timeZone": "UTC",
   "startDate": "2026-08-08",
-  "endDate": "2026-12-06",
+  "endDate": "2027-01-03",
   "source": {
     "dictionarySha256": "0089b56e4ea2133902ac27e2c1a8b452ed1e2884c6bf525616a01e7e62a26293",
-    "dictionaryAdditionsSha256": "f1108248ff325050d909fed7dc83fcb860c58128224f0a019366404f7a5f2f96",
+    "dictionaryAdditionsSha256": "e6610ce8621733e9a404282785a2a36aa8cb8b9ac52bdbd97759b483a5293d99",
     "scowlRelease": "rel-2026.02.25",
     "frequencySource": "wordfreq 3.1.1, English large wordlist"
   },
@@ -1219,6 +1219,286 @@
       "wordCount": 44,
       "pangramCount": 1,
       "maximumScore": 179
+    },
+    {
+      "id": "2026-12-07",
+      "date": "2026-12-07",
+      "month": "2026-12",
+      "letters": "acilmty",
+      "centre": "t",
+      "wordCount": 44,
+      "pangramCount": 3,
+      "maximumScore": 258
+    },
+    {
+      "id": "2026-12-08",
+      "date": "2026-12-08",
+      "month": "2026-12",
+      "letters": "abeklnt",
+      "centre": "b",
+      "wordCount": 52,
+      "pangramCount": 1,
+      "maximumScore": 211
+    },
+    {
+      "id": "2026-12-09",
+      "date": "2026-12-09",
+      "month": "2026-12",
+      "letters": "ackoprt",
+      "centre": "c",
+      "wordCount": 51,
+      "pangramCount": 1,
+      "maximumScore": 218
+    },
+    {
+      "id": "2026-12-10",
+      "date": "2026-12-10",
+      "month": "2026-12",
+      "letters": "adimpry",
+      "centre": "m",
+      "wordCount": 34,
+      "pangramCount": 1,
+      "maximumScore": 136
+    },
+    {
+      "id": "2026-12-11",
+      "date": "2026-12-11",
+      "month": "2026-12",
+      "letters": "ghiortu",
+      "centre": "o",
+      "wordCount": 44,
+      "pangramCount": 1,
+      "maximumScore": 179
+    },
+    {
+      "id": "2026-12-12",
+      "date": "2026-12-12",
+      "month": "2026-12",
+      "letters": "cehnorv",
+      "centre": "n",
+      "wordCount": 43,
+      "pangramCount": 1,
+      "maximumScore": 206
+    },
+    {
+      "id": "2026-12-13",
+      "date": "2026-12-13",
+      "month": "2026-12",
+      "letters": "eimnrtw",
+      "centre": "w",
+      "wordCount": 37,
+      "pangramCount": 1,
+      "maximumScore": 178
+    },
+    {
+      "id": "2026-12-14",
+      "date": "2026-12-14",
+      "month": "2026-12",
+      "letters": "abeghlu",
+      "centre": "g",
+      "wordCount": 38,
+      "pangramCount": 2,
+      "maximumScore": 164
+    },
+    {
+      "id": "2026-12-15",
+      "date": "2026-12-15",
+      "month": "2026-12",
+      "letters": "ehnopty",
+      "centre": "p",
+      "wordCount": 50,
+      "pangramCount": 3,
+      "maximumScore": 226
+    },
+    {
+      "id": "2026-12-16",
+      "date": "2026-12-16",
+      "month": "2026-12",
+      "letters": "acdehiv",
+      "centre": "c",
+      "wordCount": 48,
+      "pangramCount": 1,
+      "maximumScore": 230
+    },
+    {
+      "id": "2026-12-17",
+      "date": "2026-12-17",
+      "month": "2026-12",
+      "letters": "aceltuy",
+      "centre": "t",
+      "wordCount": 47,
+      "pangramCount": 1,
+      "maximumScore": 226
+    },
+    {
+      "id": "2026-12-18",
+      "date": "2026-12-18",
+      "month": "2026-12",
+      "letters": "elmopry",
+      "centre": "y",
+      "wordCount": 38,
+      "pangramCount": 2,
+      "maximumScore": 175
+    },
+    {
+      "id": "2026-12-19",
+      "date": "2026-12-19",
+      "month": "2026-12",
+      "letters": "aeintxy",
+      "centre": "n",
+      "wordCount": 45,
+      "pangramCount": 1,
+      "maximumScore": 204
+    },
+    {
+      "id": "2026-12-20",
+      "date": "2026-12-20",
+      "month": "2026-12",
+      "letters": "aflnort",
+      "centre": "r",
+      "wordCount": 44,
+      "pangramCount": 1,
+      "maximumScore": 173
+    },
+    {
+      "id": "2026-12-21",
+      "date": "2026-12-21",
+      "month": "2026-12",
+      "letters": "abelrvy",
+      "centre": "y",
+      "wordCount": 45,
+      "pangramCount": 2,
+      "maximumScore": 209
+    },
+    {
+      "id": "2026-12-22",
+      "date": "2026-12-22",
+      "month": "2026-12",
+      "letters": "acdnoru",
+      "centre": "a",
+      "wordCount": 43,
+      "pangramCount": 1,
+      "maximumScore": 180
+    },
+    {
+      "id": "2026-12-23",
+      "date": "2026-12-23",
+      "month": "2026-12",
+      "letters": "adflnow",
+      "centre": "l",
+      "wordCount": 41,
+      "pangramCount": 1,
+      "maximumScore": 146
+    },
+    {
+      "id": "2026-12-24",
+      "date": "2026-12-24",
+      "month": "2026-12",
+      "letters": "acenptx",
+      "centre": "c",
+      "wordCount": 33,
+      "pangramCount": 1,
+      "maximumScore": 168
+    },
+    {
+      "id": "2026-12-25",
+      "date": "2026-12-25",
+      "month": "2026-12",
+      "letters": "ceilmnt",
+      "centre": "c",
+      "wordCount": 39,
+      "pangramCount": 2,
+      "maximumScore": 242
+    },
+    {
+      "id": "2026-12-26",
+      "date": "2026-12-26",
+      "month": "2026-12",
+      "letters": "eflortv",
+      "centre": "v",
+      "wordCount": 40,
+      "pangramCount": 1,
+      "maximumScore": 196
+    },
+    {
+      "id": "2026-12-27",
+      "date": "2026-12-27",
+      "month": "2026-12",
+      "letters": "einoqtu",
+      "centre": "u",
+      "wordCount": 33,
+      "pangramCount": 1,
+      "maximumScore": 171
+    },
+    {
+      "id": "2026-12-28",
+      "date": "2026-12-28",
+      "month": "2026-12",
+      "letters": "acefltu",
+      "centre": "f",
+      "wordCount": 55,
+      "pangramCount": 2,
+      "maximumScore": 224
+    },
+    {
+      "id": "2026-12-29",
+      "date": "2026-12-29",
+      "month": "2026-12",
+      "letters": "aceiltv",
+      "centre": "v",
+      "wordCount": 47,
+      "pangramCount": 1,
+      "maximumScore": 230
+    },
+    {
+      "id": "2026-12-30",
+      "date": "2026-12-30",
+      "month": "2026-12",
+      "letters": "eilnrty",
+      "centre": "y",
+      "wordCount": 32,
+      "pangramCount": 2,
+      "maximumScore": 176
+    },
+    {
+      "id": "2026-12-31",
+      "date": "2026-12-31",
+      "month": "2026-12",
+      "letters": "efikorw",
+      "centre": "r",
+      "wordCount": 45,
+      "pangramCount": 1,
+      "maximumScore": 186
+    },
+    {
+      "id": "2027-01-01",
+      "date": "2027-01-01",
+      "month": "2027-01",
+      "letters": "agilnru",
+      "centre": "u",
+      "wordCount": 56,
+      "pangramCount": 2,
+      "maximumScore": 309
+    },
+    {
+      "id": "2027-01-02",
+      "date": "2027-01-02",
+      "month": "2027-01",
+      "letters": "achmnor",
+      "centre": "m",
+      "wordCount": 45,
+      "pangramCount": 2,
+      "maximumScore": 201
+    },
+    {
+      "id": "2027-01-03",
+      "date": "2027-01-03",
+      "month": "2027-01",
+      "letters": "cemprtu",
+      "centre": "p",
+      "wordCount": 51,
+      "pangramCount": 1,
+      "maximumScore": 248
     }
   ]
 }
