@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { GAME_EVENTS, trackGameEventAsync } from "../lib/analytics.ts";
 import { GAME_SAVE_KEY, LEGACY_GAME_SAVE_KEY, type StorageAdapter } from "../lib/game-save.ts";
 import { createDailyPuzzleLoader, type DailyPuzzle, type PuzzleManifest } from "../lib/puzzles.ts";
 import {
@@ -332,29 +331,28 @@ test("tracker failures retain pending snapshots and retry without new collection
   assert.equal(h.manifests(), 1);
 });
 
-test("awaits tracker handoff, accepting void/resolved success and rejecting reported failures", async () => {
-  const data = { puzzle: yesterday };
-  assert.equal(await trackGameEventAsync(GAME_EVENTS.puzzleScoreSnapshot, data, {}), false);
-  for (const result of [false, { ok: false }, { success: false }, { status: 500 }, { error: "blocked" }]) {
-    assert.equal(await trackGameEventAsync(GAME_EVENTS.puzzleScoreSnapshot, data,
-      { umami: { track: async () => result } }), false);
-  }
-  assert.equal(await trackGameEventAsync(GAME_EVENTS.puzzleScoreSnapshot, data,
-    { umami: { track: async () => { throw new Error("offline"); } } }), false);
-  for (const result of [undefined, true, { ok: true }]) {
-    assert.equal(await trackGameEventAsync(GAME_EVENTS.puzzleScoreSnapshot, data,
-      { umami: { track: () => result } }), true);
-  }
-});
-
-test("browser integration loads published shards and uses a mocked Umami tracker with aggregate properties only", async () => {
+test("browser integration loads published shards and sends the collector aggregate properties only", async () => {
   const storage = new MemoryStorage();
   save(storage, { [historical]: ["moth", "MOTH", "invalid"] });
   const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
   const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, "navigator");
   const originalFetch = globalThis.fetch;
-  const calls: unknown[][] = [];
-  const target: { localStorage: MemoryStorage; umami?: { track: (...args: unknown[]) => Promise<void> } } = { localStorage: storage };
+  const originalCollectorUrl = process.env.NEXT_PUBLIC_COLLECTOR_URL;
+  const events: Array<{ name: string; props: unknown }> = [];
+  let collectorOk = false;
+  const target = {
+    localStorage: storage,
+    crypto: globalThis.crypto,
+    location: { pathname: "/", search: "" },
+    fetch: async (url: string, init: RequestInit) => {
+      assert.equal(url, "https://collect.example/e");
+      assert.equal(locked, true);
+      const { name, props } = JSON.parse(init.body as string);
+      events.push({ name, props });
+      return { ok: collectorOk };
+    },
+  };
+  process.env.NEXT_PUBLIC_COLLECTOR_URL = "https://collect.example/e";
   Object.defineProperty(globalThis, "window", { configurable: true, value: target });
   let locked = false;
   Object.defineProperty(globalThis, "navigator", { configurable: true, value: { locks: {
@@ -374,18 +372,20 @@ test("browser integration loads published shards and uses a mocked Umami tracker
     await recordScoreSnapshotsOnAcceptedWord(date);
     assert.ok(ledger(storage).pending[historical]);
     assert.deepEqual(ledger(storage).reportedPuzzleIds, []);
-    target.umami = { track: async (...args: unknown[]) => {
-      assert.equal(locked, true);
-      calls.push(args);
-    } };
+    // The collector refused the first attempt, so the same snapshot is sent again.
+    collectorOk = true;
     await recordScoreSnapshotsOnAcceptedWord(date);
-    assert.deepEqual(calls, [["puzzle-score-snapshot", {
+    const snapshot = { name: "puzzle-score-snapshot", props: {
       puzzle: historical, score: 1, maximumScore: 21, scorePercent: 4.76, rank: "Good Start",
       wordCount: 1, pangramsFound: 0, pangramCount: 1, snapshotDate: date,
-    }]]);
+    } };
+    assert.deepEqual(events, [snapshot, snapshot]);
+    assert.deepEqual(ledger(storage).pending, {});
     assert.deepEqual(ledger(storage).reportedPuzzleIds, [historical]);
   } finally {
     globalThis.fetch = originalFetch;
+    if (originalCollectorUrl === undefined) delete process.env.NEXT_PUBLIC_COLLECTOR_URL;
+    else process.env.NEXT_PUBLIC_COLLECTOR_URL = originalCollectorUrl;
     if (originalWindow) Object.defineProperty(globalThis, "window", originalWindow);
     else Reflect.deleteProperty(globalThis, "window");
     if (originalNavigator) Object.defineProperty(globalThis, "navigator", originalNavigator);

@@ -50,13 +50,10 @@ test("exports the game landing page", () => {
   assert.match(html, /Please rotate your device/);
 });
 
-test("includes anonymous Umami analytics", () => {
-  assert.match(html, /src="https:\/\/cloud\.umami\.is\/script\.js"/);
-  assert.match(
-    html,
-    /data-website-id="37db4623-e4fa-4e9a-9c91-f2fcdad09529"/,
-  );
-  assert.match(html, /data-domains="mikej340.github.io"/);
+test("loads no third-party analytics", () => {
+  assert.doesNotMatch(html, /umami/i);
+  // Every script comes from the site itself.
+  assert.doesNotMatch(html, /<script[^>]*\ssrc="(?:https?:)?\/\//);
 });
 
 test("includes the friend invitation action", () => {
@@ -251,9 +248,10 @@ test("exports a privacy page linked from the menu and the feedback form", async 
   assert.match(privacyHtml, /but not the words\s+themselves/);
   assert.match(privacyHtml, /playing in a browser or from your Home Screen/);
   assert.match(privacyHtml, /keeps only the word, the puzzle and the time\s+it was sent/);
-  for (const service of ["GitHub Pages", "Cloudflare", "Umami", "Formspree"]) {
+  for (const service of ["GitHub Pages", "Cloudflare", "Formspree"]) {
     assert.ok(privacyHtml.includes(`>${service}</a>`), service);
   }
+  assert.doesNotMatch(privacyHtml, /umami/i);
   assert.match(privacyHtml, /href="https:\/\/ico\.org\.uk\/make-a-complaint\/"/);
   // Questions about personal data go to a dedicated address, given twice.
   assert.equal(privacyHtml.match(/<a href="mailto:privacy@playseven\.uk">privacy@playseven\.uk<\/a>/g)?.length, 2);

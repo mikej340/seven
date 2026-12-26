@@ -13,10 +13,6 @@ export const GAME_EVENTS = {
 export type GameEventName = (typeof GAME_EVENTS)[keyof typeof GAME_EVENTS];
 export type GameEventData = Record<string, string | number | boolean>;
 
-type UmamiTracker = {
-  track: (eventName: string, data?: GameEventData) => unknown;
-};
-
 /** A collector event; `name: null` is a page view. */
 export type CollectorEvent = {
   name: GameEventName | null;
@@ -31,15 +27,8 @@ export type CollectorEvent = {
 export type CollectorSender = (event: CollectorEvent) => false | Promise<boolean>;
 
 type AnalyticsTarget = {
-  umami?: UmamiTracker;
   collector?: CollectorSender;
 };
-
-declare global {
-  interface Window {
-    umami?: UmamiTracker;
-  }
-}
 
 type CollectorEnvironment = {
   fetch: typeof fetch;
@@ -113,8 +102,6 @@ export const displayMode = (matches: (query: string) => boolean, iosStandalone =
   return iosStandalone ? "standalone" : "browser";
 };
 
-const COLLECTOR_URL = process.env.NEXT_PUBLIC_COLLECTOR_URL ?? "";
-
 const browserContext = (): CollectorContext => ({
   language: navigator.language || undefined,
   screen: `${window.screen.width}x${window.screen.height}`,
@@ -127,20 +114,19 @@ const browserContext = (): CollectorContext => ({
   ),
 });
 
-const browserCollector: CollectorSender | undefined =
-  COLLECTOR_URL && typeof window !== "undefined" && typeof window.fetch === "function" &&
-  typeof window.crypto?.getRandomValues === "function"
-    ? createCollectorSender(COLLECTOR_URL, {
-      fetch: (...args) => window.fetch(...args),
-      randomUUID: () => randomUuid(window.crypto),
-      location: () => window.location.pathname + window.location.search,
-      context: browserContext,
-    })
-    : undefined;
+const browserCollector = (): CollectorSender | undefined => {
+  const endpoint = process.env.NEXT_PUBLIC_COLLECTOR_URL;
+  if (!endpoint || typeof window === "undefined" || typeof window.fetch !== "function" ||
+      typeof window.crypto?.getRandomValues !== "function") return undefined;
+  return createCollectorSender(endpoint, {
+    fetch: (...args) => window.fetch(...args),
+    randomUUID: () => randomUuid(window.crypto),
+    location: () => window.location.pathname + window.location.search,
+    context: browserContext,
+  });
+};
 
-// Read window.umami at call time: the Umami script loads after the app.
-const defaultTarget = (): AnalyticsTarget | undefined =>
-  typeof window === "undefined" ? undefined : { umami: window.umami, collector: browserCollector };
+const defaultTarget = (): AnalyticsTarget => ({ collector: browserCollector() });
 
 const sendToCollector = (target: AnalyticsTarget | undefined, event: CollectorEvent) => {
   if (typeof target?.collector !== "function") return false;
@@ -152,63 +138,27 @@ const sendToCollector = (target: AnalyticsTarget | undefined, event: CollectorEv
 };
 
 /**
- * Sends a game event to Umami and the collector. Returns true when at least one
- * accepted the handoff; a handoff is not a delivery receipt.
+ * Sends a game event to the collector. Returns true when it was handed off;
+ * a handoff is not a delivery receipt.
  */
 export const trackGameEvent = (
   eventName: GameEventName,
   data: GameEventData,
   target: AnalyticsTarget | undefined = defaultTarget(),
-) => {
-  const collected = sendToCollector(target, { name: eventName, props: data });
+) => sendToCollector(target, { name: eventName, props: data }) !== false;
 
-  let umamiHandedOff = false;
-  if (typeof target?.umami?.track === "function") {
-    try {
-      target.umami.track(eventName, data);
-      umamiHandedOff = true;
-    } catch {
-      umamiHandedOff = false;
-    }
-  }
-  return umamiHandedOff || collected !== false;
-};
-
-const umamiOutcome = async (target: AnalyticsTarget | undefined, eventName: GameEventName, data: GameEventData) => {
-  if (typeof target?.umami?.track !== "function") return false;
-  try {
-    const result = await target.umami.track(eventName, data);
-    if (result === false) return false;
-    if (typeof result === "object" && result !== null) {
-      if ("ok" in result && result.ok === false) return false;
-      if ("success" in result && result.success === false) return false;
-      if ("status" in result && typeof result.status === "number" && result.status >= 400) return false;
-      if ("error" in result && result.error) return false;
-    }
-    return true;
-  } catch {
-    return false;
-  }
-};
-
-// Snapshot delivery needs the asynchronous outcome; existing UI events keep their
-// synchronous handoff behaviour. Success means Umami accepted the handoff or the
-// collector confirmed receipt, so a snapshot is only retried when both failed.
+/**
+ * Sends a game event and resolves to whether the collector confirmed receipt.
+ * Score snapshots use this, so that one is kept and retried until it arrives.
+ */
 export const trackGameEventAsync = async (
   eventName: GameEventName,
   data: GameEventData,
   target: AnalyticsTarget | undefined = defaultTarget(),
-) => {
-  const collected = sendToCollector(target, { name: eventName, props: data });
-  const [umami, collector] = await Promise.all([
-    umamiOutcome(target, eventName, data),
-    collected === false ? false : collected,
-  ]);
-  return umami || collector;
-};
+): Promise<boolean> => sendToCollector(target, { name: eventName, props: data });
 
 /**
- * Records a page view with the collector. Umami records page views itself.
+ * Records a page view with the collector.
  * Pass the document referrer only for the first page of a visit.
  */
 export const trackPageView = (
