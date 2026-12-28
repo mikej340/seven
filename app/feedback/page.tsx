@@ -42,6 +42,8 @@ type SubmissionFields = {
   email: string;
   message: string;
   subject: string;
+  /** Why the collector didn't take a word suggestion, when Formspree is the fallback. */
+  collector_problem?: string;
   _gotcha: string;
 };
 
@@ -156,9 +158,10 @@ export default function FeedbackPage() {
     const formData = new FormData(event.currentTarget);
     const gotcha = String(formData.get("_gotcha") ?? "");
     const puzzle = entries.find((entry) => entry.date === draft.puzzleDate);
+    let collectorProblem: string | undefined;
     if (draft.kind === "word" && puzzle && SUGGESTION_ENDPOINT) {
       setCollectorSending(true);
-      const sent = await sendWordSuggestion(SUGGESTION_ENDPOINT, {
+      const result = await sendWordSuggestion(SUGGESTION_ENDPOINT, {
         word: normalizeSuggestedWord(draft.suggestedWord),
         puzzleDate: puzzle.date,
         name: draft.name.trim(),
@@ -167,10 +170,11 @@ export default function FeedbackPage() {
         gotcha,
       });
       setCollectorSending(false);
-      if (sent) {
+      if (result.sent) {
         setSentToCollector(true);
         return;
       }
+      collectorProblem = result.reason;
     }
     await submitToFormspree({
       feedback_type: draft.kind === "general" ? "General feedback" : "Word suggestion",
@@ -186,6 +190,7 @@ export default function FeedbackPage() {
       subject: draft.kind === "general"
         ? "Seven feedback: General"
         : "Seven feedback: Word suggestion",
+      ...(collectorProblem ? { collector_problem: collectorProblem } : {}),
       _gotcha: gotcha,
     });
   };

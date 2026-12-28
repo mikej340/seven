@@ -143,20 +143,26 @@ export function suggestionEndpoint(collectorUrl: string): string | null {
 
 const SUGGESTION_TIMEOUT_MS = 8000;
 
+export type SuggestionResult = { sent: true } | { sent: false; reason: string };
+
+const notSent = (reason: string): SuggestionResult => ({ sent: false, reason });
+
 /**
- * Sends a word suggestion to Seven's collector. Returns false on any failure,
- * including a rejection, so the caller can fall back to Formspree.
+ * Sends a word suggestion to Seven's collector. Any failure, including a
+ * rejection, comes back with a short reason so the caller can fall back to
+ * Formspree and say why.
  */
 export async function sendWordSuggestion(
   endpoint: string | null,
   suggestion: WordSuggestionPayload,
   fetchImpl: typeof fetch = (...args) => fetch(...args),
-): Promise<boolean> {
-  if (!endpoint) return false;
+): Promise<SuggestionResult> {
+  if (!endpoint) return notSent("not configured");
   try {
     const response = await fetchImpl(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      // No Content-Type header: a string body is sent as text/plain, so the
+      // browser needs no CORS preflight, as with play events.
       body: JSON.stringify({
         v: 1,
         word: suggestion.word,
@@ -168,8 +174,11 @@ export async function sendWordSuggestion(
       }),
       signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(SUGGESTION_TIMEOUT_MS) : undefined,
     });
-    return response.ok;
-  } catch {
-    return false;
+    return response.ok ? { sent: true } : notSent(`HTTP ${response.status}`);
+  } catch (error) {
+    const { name = "", message = "" } = error instanceof Error || error instanceof DOMException ? error : {};
+    // Older versions of Safari report a timeout as an AbortError.
+    if (name === "TimeoutError" || name === "AbortError") return notSent("timed out");
+    return notSent(`no response (${`${name}: ${message}`.slice(0, 120)})`);
   }
 }
