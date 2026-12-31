@@ -44,7 +44,7 @@ one-off alphabet check.
 Score snapshot timing, event properties and measurement limits are documented in
 [Score snapshot analytics](docs/SCORE-SNAPSHOTS.md).
 
-Open product decisions are recorded in `TODO.md`. Original Site import details
+Open product decisions are recorded in [GitHub Issues](https://github.com/mikej340/seven/issues). Original Site import details
 are recorded in `SOURCE.md`.
 
 ## Development
