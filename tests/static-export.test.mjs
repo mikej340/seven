@@ -129,7 +129,9 @@ test("exports the feedback route and base-path-safe navigation", () => {
 test("exports a static how-to-play guide with repository-safe links and metadata", () => {
   const guideUrl = "https://mikej340.github.io/seven/how-to-play/";
   assert.match(howToPlayHtml, /<h1>How to play<\/h1>/);
-  assert.match(howToPlayHtml, /Words which normally use a hyphen and proper nouns are not accepted/);
+  assert.match(howToPlayHtml, /<h2 id="which-words-title">Which words count<\/h2>/);
+  assert.match(howToPlayHtml, /proper nouns aren(?:’|'|&#x27;)t accepted/);
+  assert.match(howToPlayHtml, /words which normally use a hyphen/);
   assert.match(howToPlayHtml, /A four-letter word earns one point/);
   assert.match(howToPlayHtml, /Find every word/);
   assert.match(howToPlayHtml, /and at\s+least one pangram to find/);
