@@ -59,11 +59,53 @@ export default function HowToPlayPage() {
           <ul>
             <li>Use only the seven letters shown. You can reuse a letter.</li>
             <li>Every word must have at least four letters and include the centre letter.</li>
-            <li>Words which normally use a hyphen and proper nouns are not accepted.</li>
+          </ul>
+        </section>
+
+        <section className={styles.section} aria-labelledby="which-words-title">
+          <h2 id="which-words-title">Which words count</h2>
+          <p>
+            Seven uses a British-English word list. A word counts if most British
+            players would recognise it.
+          </p>
+          <ul>
+            <li>
+              <strong>Rare words:</strong> archaic, obscure or specialist words
+              aren&apos;t accepted, even if they&apos;re in a dictionary.
+            </li>
+            <li>
+              <strong>Slang:</strong> informal words are accepted if they&apos;re
+              widely used in Britain, such as BREKKIE or NUMPTY.
+            </li>
+            <li>
+              <strong>US English:</strong> US spellings aren&apos;t accepted; nor
+              are words mainly used in the US.
+            </li>
+            <li>
+              <strong>Names:</strong> proper nouns aren&apos;t accepted. Words which
+              began as names are accepted if they&apos;re normally written without a
+              capital, such as VOLT or TEDDY.
+            </li>
+            <li>
+              <strong>Word endings:</strong> each form of a word is judged
+              separately, by whether people actually use it. BANKABLE is accepted;
+              TALKABLE isn&apos;t.
+            </li>
+            <li>
+              <strong>Hyphens:</strong> words which normally use a hyphen
+              aren&apos;t accepted.
+            </li>
+            <li>
+              <strong>Crude words:</strong> slurs and crude words aren&apos;t
+              accepted, unless they also have an everyday innocent meaning. Medical
+              words and parts of the body are treated like any other word.
+            </li>
           </ul>
           <p>
-            Seven uses a British-English word list. If you think a valid word is
+            Some of these are close calls. If you think a word is
             missing, <a href={`${PUZZLE_BASE_PATH}/feedback/`}>suggest it through Feedback</a>.
+            Past puzzles keep their original answers, so a word added recently
+            won&apos;t count in an older puzzle.
           </p>
         </section>
 
